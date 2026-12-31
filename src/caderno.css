@@ -324,3 +324,25 @@
   .cover-spread { width: 100%; margin-bottom: 22px; }
   .cover-spread img { max-height: none; }
 }
+
+
+/* Ajuste fino da imagem de abertura: menor e centralizada */
+.cover-spread {
+  width: min(100%, 860px);
+  margin: 0 auto 34px;
+  justify-content: center;
+}
+.cover-spread img {
+  width: 100%;
+  max-height: 560px;
+  margin: 0 auto;
+}
+@media (max-width: 760px) {
+  .cover-spread {
+    width: min(100%, 620px);
+    margin-bottom: 24px;
+  }
+  .cover-spread img {
+    max-height: none;
+  }
+}
