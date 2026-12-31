@@ -83,6 +83,8 @@ html[data-theme="light"] .sidebar { background: rgba(255,255,255,.84); }
 .card-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(157,123,255,.16); color: var(--accent-violet); font: 700 .8rem Montserrat,sans-serif; }
 .info-card h2 { margin: 13px 0 6px; font: 700 1rem Montserrat,sans-serif; }
 .info-card p { margin: 0; color: var(--text-muted); font-size: .88rem; }
+.source-link { display: inline-block; margin-top: 12px; color: var(--accent-teal); font-size: .8rem; font-weight: 700; }
+.source-link:hover { text-decoration: underline; }
 .home-footnote { color: var(--text-muted); font-size: .8rem; margin: 18px 3px 28px; }
 .level-header { padding: 8px 0 24px; }
 .level-kicker { color: var(--accent-teal); font: 700 .72rem Inter,sans-serif; letter-spacing: .13em; }
