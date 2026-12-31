@@ -48,6 +48,7 @@ O percurso oficial segue a sequência das músicas e das perguntas do vídeo ori
 - Exemplo principal: gravação de Liszt, versão para dois pianos, sem identificação antes da escuta.
 - Card alternativo: quatro gravações anônimas em MP3 — Gershwin (*Rhapsody in Blue*), Strauss (*Also sprach Zarathustra*), Grieg (*Morning Mood*) e a amostra identificada dos Beatles (*Flying*) via YouTube.
 - Nas gravações anônimas, não mostrar título, artista ou compositor antes do registro do participante.
+- No exemplo principal em MP3, exigir pelo menos 60 segundos efetivos de reprodução e o salvamento da impressão antes de habilitar a revelação do título e do compositor.
 - Em *Flying*, a identificação é explícita desde o início.
 - Não sugerir possíveis interpretações ao participante.
 
