@@ -25,7 +25,7 @@ Os seguintes arquivos foram recebidos no ambiente de trabalho, mas ainda não fo
 - Gershwin — Rhapsody in Blue (Leonard Bernstein / Columbia Symphony Orchestra)
 - Richard Strauss — Also sprach Zarathustra, Op. 30 (Herbert von Karajan / Wiener Philharmoniker)
 - Edvard Grieg — Peer Gynt: Morning Mood
-- The Beatles — Flying (Remastered 2009): incorporar o vídeo/áudio oficial do YouTube, com identificação exposta: https://www.youtube.com/watch?v=Z1ONJQLdZrk
+- The Beatles — Flying (Remastered 2009): incorporar o vídeo/áudio oficial do YouTube, com identificação exposta: https://youtu.be/Z1ONJQLdZrk?si=PT1cn4J7xfhGEALY
 
 ## Cuidados técnicos
 - Apenas quatro MP3 serão usados no player anônimo público: Liszt (exemplo oficial), Gershwin, Strauss e Grieg.
