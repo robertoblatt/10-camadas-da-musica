@@ -25,13 +25,15 @@ Os seguintes arquivos foram recebidos no ambiente de trabalho, mas ainda não fo
 - Gershwin — Rhapsody in Blue (Leonard Bernstein / Columbia Symphony Orchestra)
 - Richard Strauss — Also sprach Zarathustra, Op. 30 (Herbert von Karajan / Wiener Philharmoniker)
 - Edvard Grieg — Peer Gynt: Morning Mood
-- The Beatles — Flying (Remastered 2009)
+- The Beatles — Flying (Remastered 2009): incorporar o vídeo/áudio oficial do YouTube, com identificação exposta: https://www.youtube.com/watch?v=Z1ONJQLdZrk
 
 ## Cuidados técnicos
-- Os cinco arquivos são grandes. Não tentar transferi-los como blobs comuns no GitHub.
-- Avaliar Git LFS ou hospedagem externa para os MP3.
-- O player do Nível 10 deve ser próprio e não exibir título, metadados ou créditos antes da escuta.
-- Verificar a duração e integridade de cada MP3 antes de publicar.
+- Apenas quatro MP3 serão usados no player anônimo público: Liszt (exemplo oficial), Gershwin, Strauss e Grieg.
+- O MP3 de The Beatles — *Flying* não será publicado no repositório; a quinta amostra será incorporada diretamente do YouTube com autoria exposta.
+- Não tentar transferir MP3 como blobs comuns no GitHub. Avaliar Git LFS ou hospedagem externa para os quatro arquivos anônimos, após verificar direitos de uso.
+- Os quatro players anônimos não devem exibir título, metadados ou créditos antes da resposta do participante.
+- O player incorporado de *Flying* deve exibir a identificação da música e dos Beatles desde o início.
+- Verificar duração, integridade e direitos das gravações antes da publicação.
 
 ## Imagens
 As imagens/capturas enviadas durante a pesquisa ficam como material de referência. Selecionar apenas imagens que realmente serão usadas na interface, com origem e crédito documentados.
