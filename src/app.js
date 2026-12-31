@@ -47,7 +47,7 @@ function exampleMarkup(level, example, index, alt = false) {
   const player = example.audioPath
     ? `<div class="audio-shell"><div class="player-caption">${example.anonymous ? "Escuta sem identificação" : "Arquivo de áudio"}</div><audio controls preload="none" src="./${escapeHTML(example.audioPath)}"></audio><div class="audio-missing" hidden>O arquivo de áudio ainda não foi publicado neste repositório.</div></div>`
     : example.youtubeId
-      ? `<div class="video-wrap"><iframe class="player-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(example.youtubeId)}?rel=0" title="Vídeo musical" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
+      ? `<div class="video-wrap"><iframe class="player-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(example.youtubeId)}?rel=0" title="Vídeo musical" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="video-fallback" href="https://www.youtube.com/watch?v=${encodeURIComponent(example.youtubeId)}" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a></div>`
       : `<div class="player-placeholder">Link individual do vídeo ainda pendente de conferência. O endereço não será inventado.</div>`;
   const hasObservations = Boolean(example.observations);
   const unlocked = answer.trim().length > 0;
@@ -62,7 +62,7 @@ function exampleMarkup(level, example, index, alt = false) {
     : "";
   return `
     <article class="example-card" id="${id}">
-      <div class="example-heading"><div><div class="example-index">${alt ? "COMPLEMENTAR" : `EXEMPLO ${index + 1}`}</div><h3 class="example-title">${escapeHTML(heading)}</h3><p class="example-credit">${example.anonymous && !identified ? "A identificação será revelada somente depois da escuta." : escapeHTML(example.performer || "")}</p></div></div>
+      <div class="example-heading"><div><div class="example-index">${alt ? "COMPLEMENTAR" : `EXEMPLO ${index}`}</div><h3 class="example-title">${escapeHTML(heading)}</h3><p class="example-credit">${example.anonymous && !identified ? "A identificação será revelada somente depois da escuta." : escapeHTML(example.performer || "")}</p></div></div>
       ${player}
       <label class="form-label" for="answer-${id}">Registre sua percepção antes de consultar as observações</label>
       <textarea id="answer-${id}" data-answer="${id}" rows="4" placeholder="Escreva livremente o que você percebeu...">${escapeHTML(answer)}</textarea>
