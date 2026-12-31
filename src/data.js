@@ -6,13 +6,13 @@ export const levels = [
     examples: [
       { title: "Concerto em Lá menor, RV 356", composer: "Antonio Vivaldi", performer: "Avi Avital e Venice Baroque Orchestra", youtubeId: "p-cRtKu0UD0", blockedYoutubeId: "39fVw936EQw", linkStatus: "substituição por vídeo WQXR", observations: "Nahre Sol percebe imediatamente o andamento rápido e a sensação de urgência." },
       { title: "Duet", composer: "Steve Reich", performer: "Kristjan Järvi; MDR Sinfonieorchester Leipzig", youtubeId: "KQT4CDpfN4k", linkStatus: "YouTube — Sony Classical; gravação com Kristjan Järvi, Waltraut Wächter, Andreas Hartmann e MDR Leipzig Radio Symphony Orchestra", observations: "A atenção de Nahre Sol é atraída pela sensação de ar e vento." },
-      { title: "Pictures at an Exhibition: The Gnome", composer: "Modest Mussorgsky", performer: "Kirill Petrenko; Berlin Philharmonic", youtubeId: null, linkStatus: "pendente", observations: "Nahre Sol nota imediatamente que as alturas são graves." }
+      { title: "Pictures at an Exhibition: The Gnome", composer: "Modest Mussorgsky", performer: "Semyon Bychkov; Oslo Philharmonic", youtubeId: "XwJMpQiqCm4", youtubeStart: 118, linkStatus: "gravação alternativa — Oslo Philharmonic (2022)", observations: "Nahre Sol nota imediatamente que as alturas são graves." }
     ]
   },
   {
     number: 2, title: "Descrevendo o fluxo", prompt: "Como você descreveria o fluxo da música?",
     examples: [
-      { title: "Pictures at an Exhibition: The Gnome", composer: "Modest Mussorgsky", performer: "Kirill Petrenko; Berlin Philharmonic", youtubeId: null, linkStatus: "pendente", observations: "O fluxo é interrompido bruscamente." },
+      { title: "Pictures at an Exhibition: The Gnome", composer: "Modest Mussorgsky", performer: "Semyon Bychkov; Oslo Philharmonic", youtubeId: "XwJMpQiqCm4", youtubeStart: 118, linkStatus: "gravação alternativa — Oslo Philharmonic (2022)", observations: "O fluxo é interrompido bruscamente." },
       { title: "Reeling", composer: "Julia Wolfe", performer: "Bang on a Can All-Stars", youtubeId: "Dd1xESSjJWI", alternateYoutubeId: "bqMvQsDp4vA", linkStatus: "confirmar versão", observations: "O fluxo parece contínuo, mas se fragmenta quando se escutam as diferentes partes." },
       { title: "Sonata nº 23 em fá menor, Op. 57 — Appassionata", composer: "Ludwig van Beethoven", performer: "Alexander Malofeev", youtubeId: null, linkStatus: "pendente", observations: "As notas repetidas sustentam um fluxo regular; os acordes acrescentam irregularidade e aspereza." }
     ]
@@ -77,7 +77,7 @@ export const levels = [
   {
     number: 9, title: "Encontrando a narrativa", prompt: "Qual é o arco narrativo da música?",
     examples: [
-      { title: "Pictures at an Exhibition: The Gnome", composer: "Modest Mussorgsky", performer: "Kirill Petrenko; Berlin Philharmonic", youtubeId: null, linkStatus: "pendente", observations: "Nahre Sol propõe acompanhar o fluxo inteiro, o desenrolar dos eventos e a forma musical, usando a imaginação para criar uma história própria." },
+      { title: "Pictures at an Exhibition: The Gnome", composer: "Modest Mussorgsky", performer: "Semyon Bychkov; Oslo Philharmonic", youtubeId: "XwJMpQiqCm4", youtubeStart: 118, linkStatus: "gravação alternativa — Oslo Philharmonic (2022)", observations: "Nahre Sol propõe acompanhar o fluxo inteiro, o desenrolar dos eventos e a forma musical, usando a imaginação para criar uma história própria." },
       { title: "Appassionata", composer: "Ludwig van Beethoven", performer: "Alexander Malofeev", youtubeId: null, linkStatus: "pendente", observations: "Nahre Sol imagina um homem perturbado por uma força que desperta dentro dele: tenta compreendê-la e controlá-la, encontra alguma paz, mas acaba enfrentando uma força devastadora." }
     ]
   },
