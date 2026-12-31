@@ -88,7 +88,7 @@ function exampleMarkup(level, example, index, alt = false) {
           ${example.revelation.sections.map(section => `<section class="revelation-section"><h4>${escapeHTML(section.title)}</h4><p>${escapeHTML(section.body)}</p></section>`).join("")}
         </div>
         <div class="revelation-reflection">
-          <div class="revelation-reflection-kicker">UMA SEGUNDA REFLEXÃO · ENTRE A INTENÇÃO E A PERCEPÇÃO</div>
+          <div class="revelation-reflection-kicker">UMA SEGUNDA REFLEXÃO · ENTRE A INTENÇÃO E A “SUA” PERCEPÇÃO</div>
           <h4>E agora, depois de conhecer a obra...</h4>
           <p class="reflection-question">${escapeHTML(example.revelation.reflectionPrompt)}</p>
           <p class="reflection-followup">${escapeHTML(example.revelation.reflectionFollowup)}</p>
