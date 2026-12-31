@@ -346,3 +346,23 @@
     max-height: none;
   }
 }
+
+
+/* Capa mais discreta e identificação pessoal do caderno */
+.cover-spread {
+  width: min(100%, 680px);
+  margin: 0 auto 34px;
+}
+.cover-spread img {
+  max-height: 460px;
+  width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 760px) {
+  .cover-spread {
+    width: min(100%, 540px);
+    margin-bottom: 24px;
+  }
+  .cover-spread img { max-height: none; }
+}
