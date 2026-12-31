@@ -28,3 +28,6 @@ A interface inicial e o fluxo pedagógico estão implementados. Links que ainda 
 [10 Levels of Advanced Listening — Nahre Sol](https://youtu.be/blWnqtNxhYA)
 
 Nome editorial: **Dez Camadas da Música**.
+
+## Publicação
+O site é publicado pelo GitHub Pages usando GitHub Actions. A origem de publicação deve permanecer configurada como **GitHub Actions** em Settings → Pages.
