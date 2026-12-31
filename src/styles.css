@@ -78,11 +78,17 @@ html[data-theme="light"] .sidebar { background: rgba(255,255,255,.84); }
 .line-one { width: 70px; top: 30%; left: 8%; transform: rotate(25deg); }
 .line-two { width: 110px; top: 68%; right: 8%; transform: rotate(-18deg); }
 .line-three { width: 42px; top: 22%; right: 12%; transform: rotate(-38deg); }
+.method-section { margin-top: 28px; }
+.method-header { max-width: 850px; margin: 0 3px 17px; }
+.method-header h2 { margin: 7px 0; font: 800 clamp(1.35rem,2.5vw,1.8rem)/1.2 Montserrat,sans-serif; letter-spacing: -.025em; }
+.method-header p { margin: 0; color: var(--text-muted); font-size: .9rem; line-height: 1.6; }
 .intro-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; margin-top: 20px; }
 .info-card, .content-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px; }
 .card-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(157,123,255,.16); color: var(--accent-violet); font: 700 .8rem Montserrat,sans-serif; }
-.info-card h2 { margin: 13px 0 6px; font: 700 1rem Montserrat,sans-serif; }
-.info-card p { margin: 0; color: var(--text-muted); font-size: .88rem; }
+.info-card h2, .info-card h3 { margin: 10px 0 6px; font: 700 1rem Montserrat,sans-serif; }
+.info-card p { margin: 0; color: var(--text-muted); font-size: .88rem; line-height: 1.6; }
+.card-kicker { display: inline-block; color: var(--accent-violet); font: 700 .68rem Inter,sans-serif; letter-spacing: .1em; }
+.optional-card .card-kicker { color: var(--accent-teal); }
 .source-link { display: inline-block; margin-top: 12px; color: var(--accent-teal); font-size: .8rem; font-weight: 700; }
 .source-link:hover { text-decoration: underline; }
 .home-footnote { color: var(--text-muted); font-size: .8rem; margin: 18px 3px 28px; }
