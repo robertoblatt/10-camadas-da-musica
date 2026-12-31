@@ -93,7 +93,7 @@ export const levels = [
           { title: "Mephistopheles: intenção musical", body: "Na obra de Goethe, Mephistopheles é a figura demoníaca que estabelece um pacto com Fausto e o acompanha em sua busca por experiências além dos limites humanos. Liszt traduz esse caráter não apenas por um tema próprio: transforma e deforma motivos musicais apresentados anteriormente, convertendo-os em gestos irônicos, inquietantes e provocadores. A própria música parece assumir a irreverência e a força perturbadora do personagem." }
         ],
         reflectionPrompt: "Em que medida as informações sobre a intenção musical se aproximam daquilo que você percebeu durante a escuta? Você ficou surpreso com essa descoberta ou já esperava por algo assim?",
-        reflectionFollowup: "Sua percepção encontrou pontos de contato com a proposta do compositor ou seguiu por caminhos diferentes?"
+        reflectionFollowup: "Sua percepção encontrou pontos de contato com a proposta do compositor ou seguiu por caminhos diferentes? Mudou sua imagem (imaginação) ou sensação da música?"
       }, observations: "Nahre Sol aproxima o devaneio musical da imaginação e da memória. A escuta pode desencadear associações, lembranças e cenas internas que não são inteiramente controladas pelo ouvinte. Ela também relaciona essa experiência à pesquisa de Elizabeth Margulis e à ideia de que, ao escutar, podemos permanecer num estado híbrido: atentos à música presente e, ao mesmo tempo, envolvidos nas imagens e pensamentos que ela desperta." }
     ],
     alternatives: [
