@@ -95,15 +95,15 @@ function exampleMarkup(level, example, index, alt = false) {
 function contributionMarkup(level) {
   return `
     <section class="contribution-card">
-      <div class="level-kicker">SUA CONTRIBUIÇÃO</div>
-      <h2 class="section-heading">Compartilhe uma música</h2>
-      <p class="section-description">Você conhece uma música que gostaria de apresentar relacionada a este nível?</p>
+      <div class="level-kicker">PARTICIPAÇÃO OPCIONAL</div>
+      <h2 class="section-heading">Compartilhe uma música, se quiser</h2>
+      <p class="section-description">Se quiser, você pode indicar uma música relacionada a este nível e contar brevemente por que a escolheu. Esta etapa é opcional: pode seguir o percurso normalmente sem preencher nada.</p>
       <div class="form-grid">
         <div class="form-field"><label for="contrib-title">Título da música</label><input id="contrib-title" type="text" placeholder="Título"></div>
         <div class="form-field"><label for="contrib-artist">Intérprete / compositor</label><input id="contrib-artist" type="text" placeholder="Nome do artista"></div>
         <div class="form-field full"><label for="contrib-link">Link da música</label><input id="contrib-link" type="url" placeholder="https://..."></div>
         <div class="form-field full"><label for="contrib-file">Ou selecione um arquivo de áudio</label><input class="file-input" id="contrib-file" type="file" accept="audio/*"></div>
-        <div class="form-field full"><label for="contrib-note">Por que deseja compartilhar esta música?</label><textarea id="contrib-note" rows="3" placeholder="Sua reflexão..."></textarea></div>
+        <div class="form-field full"><label for="contrib-note">Por que você escolheu esta música? (opcional)</label><textarea id="contrib-note" rows="2" placeholder="Sua reflexão, se quiser..."></textarea></div>
       </div>
       <button class="record-button" id="save-contribution" type="button">Registrar contribuição neste dispositivo</button>
       <p class="local-only-note">Nesta versão inicial, o registro fica apenas neste navegador. O envio coletivo para uma base de dados será implementado em uma etapa posterior. O arquivo selecionado não é enviado ao servidor.</p>
