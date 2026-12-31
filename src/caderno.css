@@ -131,3 +131,172 @@
   #atividade-dois .map-layer { padding-top: 0; }
   #atividade-dois .map-option { font-size: 15px; }
 }
+
+
+/* Capa editorial: a imagem do caderno ocupa o espaço antes da introdução */
+.cover {
+  display: block;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 0 34px;
+}
+.cover-spread {
+  margin: 0;
+  width: 100%;
+}
+.cover-spread img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 680px;
+  object-fit: contain;
+  object-position: center;
+  border: 1px solid #c9b58d;
+  box-shadow: 0 12px 30px rgba(65,48,26,.14);
+}
+
+/* Camadas: cards maiores, com mais contraste e leitura confortável */
+.layer-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+  max-width: 1120px;
+}
+.layer-card {
+  grid-template-columns: 54px minmax(0,1fr);
+  gap: 17px;
+  padding: 23px 24px;
+  min-height: 178px;
+  border-radius: 8px;
+}
+.layer-number {
+  width: 46px;
+  height: 46px;
+  font-size: 16px;
+}
+.layer-card h3 {
+  font-size: 21px;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+.layer-card p {
+  font: 16px/1.8 Georgia, serif;
+}
+
+/* Atividade 01: interface acolhedora, com destaque às camadas disponíveis */
+#atividade-um {
+  max-width: 1020px;
+}
+#atividade-um .activity-paper {
+  max-width: 1020px;
+  padding: 32px 34px;
+  border-radius: 9px;
+}
+#atividade-um .organizer {
+  grid-template-columns: minmax(300px,.95fr) minmax(0,1.05fr);
+  gap: 22px;
+}
+#atividade-um .organizer h3 {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+#atividade-um #layer-pool {
+  min-height: 190px;
+  padding: 17px;
+  gap: 10px;
+  border-radius: 9px;
+  background: #f0eadc;
+}
+#atividade-um .layer-chip {
+  font-size: 14px;
+  padding: 11px 15px;
+  border-radius: 24px;
+  box-shadow: 0 2px 0 rgba(40,62,51,.08);
+}
+#atividade-um .group-box {
+  padding: 16px;
+  border-radius: 8px;
+}
+#atividade-um .group-head input {
+  font-size: 16px;
+  padding: 11px 12px;
+}
+#atividade-um .group-box .drop-zone {
+  min-height: 86px;
+  border-radius: 7px;
+}
+
+/* Atividade 02: ampliar ainda mais a leitura das relações */
+#atividade-dois {
+  max-width: 1020px;
+}
+#atividade-dois .section-lead,
+#atividade-dois > p:not(.devaneio-note) {
+  max-width: 900px;
+  font-size: 19px;
+  line-height: 1.9;
+}
+#atividade-dois .theory-note {
+  max-width: 930px;
+  padding: 30px 34px;
+  border-radius: 0 9px 9px 0;
+}
+#atividade-dois .theory-note b {
+  font-size: 23px;
+}
+#atividade-dois .theory-note p {
+  font-size: 19px;
+  line-height: 2;
+}
+#atividade-dois .devaneio-note {
+  max-width: 930px;
+  padding: 22px 25px;
+  font-size: 18px;
+  line-height: 1.9;
+  border-radius: 0 8px 8px 0;
+}
+#atividade-dois .mapping {
+  max-width: 930px;
+  gap: 16px;
+}
+#atividade-dois .map-row {
+  grid-template-columns: 175px minmax(0,1fr);
+  gap: 18px;
+  padding: 20px 22px;
+  border-radius: 8px;
+}
+#atividade-dois .map-layer {
+  font-size: 17px;
+  line-height: 1.55;
+}
+#atividade-dois .map-options {
+  gap: 10px;
+}
+#atividade-dois .map-option {
+  font-size: 17px;
+  line-height: 1.45;
+  padding: 12px 15px;
+  border-radius: 6px;
+}
+#atividade-dois .map-option input {
+  width: 19px;
+  height: 19px;
+}
+#atividade-dois #mapping-note,
+#atividade-dois .reference-result {
+  max-width: 930px;
+  font-size: 17px;
+}
+@media(max-width:760px) {
+  .cover { padding: 18px 0 25px; }
+  .cover-spread img { max-height: none; }
+  .layer-grid { grid-template-columns: 1fr; }
+  .layer-card { padding: 20px; }
+  #atividade-um .organizer { grid-template-columns: 1fr; }
+  #atividade-um .activity-paper { padding: 20px; }
+  #atividade-dois .map-row { grid-template-columns: 1fr; gap: 8px; }
+  #atividade-dois .theory-note p { font-size: 16px; }
+  #atividade-dois .map-option { font-size: 15px; }
+}
+@media print {
+  .cover-spread img { max-height: 145mm; }
+}
