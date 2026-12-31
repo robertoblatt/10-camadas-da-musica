@@ -58,10 +58,10 @@ function exampleMarkup(level, example, index, alt = false) {
   const id = `n${level.number}-${alt ? "alt-" : ""}${index}`;
   const answer = store[id]?.answer || "";
   const comparison = store[id]?.comparison || "";
-  const identified = !example.anonymous || store[id]?.revealed;
   const listenedSeconds = Number(store[id]?.listenedSeconds || 0);
   const listeningGate = Boolean(example.anonymous && example.audioPath);
   const identityReady = answer.trim().length > 0 && (!listeningGate || listenedSeconds >= 60);
+  const identified = !example.anonymous || (Boolean(store[id]?.revealed) && identityReady);
   const heading = example.anonymous && !identified
     ? "Exemplo musical — identificação reservada"
     : [example.composer, example.title].filter(Boolean).join(" — ");
