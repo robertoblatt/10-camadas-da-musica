@@ -193,9 +193,10 @@ function showLevel(number, scrollToTop = true) {
     <header class="level-header">
       <div class="level-symbol level-symbol-large" aria-hidden="true">${levelIcon(level.number)}</div>
       <div class="level-header-copy">
-        <div class="level-kicker">NÍVEL ${String(level.number).padStart(2,"0")} · DEZ CAMADAS DA MÚSICA</div>
-        <h1>${escapeHTML(level.title)}</h1>
+        <div class="level-kicker">NÍVEL ${String(level.number).padStart(2,"0")}</div>
+        <div class="level-keyword">${escapeHTML(level.keyword || level.title)}</div>
         <p class="level-question">${escapeHTML(level.prompt)}</p>
+        <h1 class="level-subtitle">${escapeHTML(level.title)}</h1>
       </div>
     </header>
     <div class="examples-list">${level.examples.map((example, index) => exampleMarkup(level, example, index + 1)).join("")}</div>
