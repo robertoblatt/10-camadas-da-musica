@@ -107,8 +107,9 @@ textarea, input[type="text"], input[type="url"] { font-size: 1rem; line-height: 
 .topbar-title { font-size: 1rem; }
 
 .level-kicker { color: var(--accent-teal); font: 700 .82rem Inter,sans-serif; letter-spacing: .13em; }
-.level-header h1 { margin: 9px 0; font: 800 clamp(2rem,4vw,2.85rem)/1.15 Montserrat,sans-serif; letter-spacing: -.04em; }
-.level-question { margin: 10px 0 0; color: var(--text-muted); font-size: 1.16rem; line-height: 1.6; }
+.level-keyword { margin: 5px 0 0; color: var(--text-main); font: 800 clamp(2.45rem,5vw,3.55rem)/1.04 Montserrat,sans-serif; letter-spacing: -.055em; }
+.level-question { margin: 10px 0 0; color: var(--accent-teal); font-size: clamp(1.2rem,2.1vw,1.48rem); line-height: 1.42; font-weight: 750; }
+.level-subtitle { margin: 8px 0 0; color: var(--text-muted); font: 600 1.08rem/1.45 Montserrat,sans-serif; letter-spacing: -.015em; }
 .examples-list { width: 100%; max-width: 1020px; margin: 0 auto; }
 .example-card { margin: 22px 0; padding: clamp(22px,2.8vw,30px); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-card); }
 .example-heading { display: flex; gap: 12px; align-items: start; justify-content: space-between; margin-bottom: 13px; }
@@ -321,8 +322,9 @@ textarea:focus, input:focus { border-color: var(--accent-teal); box-shadow: 0 0 
   .level-symbol-large { width: 44px; height: 44px; flex-basis: 44px; border-radius: 13px; }
   .level-symbol-large .level-icon-art { width: 24px; height: 24px; }
   .level-kicker { font-size: .68rem; line-height: 1.4; }
-  .level-header h1 { font-size: clamp(1.6rem, 7vw, 2.2rem); line-height: 1.17; margin: 5px 0; }
-  .level-question { font-size: 1.02rem; line-height: 1.5; margin-top: 6px; }
+  .level-keyword { font-size: clamp(2.05rem, 9vw, 2.7rem); line-height: 1.04; margin-top: 4px; }
+  .level-question { font-size: 1.08rem; line-height: 1.45; margin-top: 8px; }
+  .level-subtitle { font-size: .98rem; line-height: 1.4; margin-top: 7px; }
   .example-card { padding: 17px 15px; margin: 15px 0; border-radius: 15px; }
   .example-heading { margin-bottom: 11px; }
   .example-title { font-size: 1.02rem; line-height: 1.35; }
