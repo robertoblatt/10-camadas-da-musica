@@ -136,6 +136,16 @@ textarea:focus, input:focus { border-color: var(--accent-teal); box-shadow: 0 0 
 .compare-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-subtle); }
 .compare-box textarea { margin-top: 8px; }
 .contribution-card, .alternatives-card { margin: 24px 0; padding: clamp(18px,3vw,26px); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--bg-card-strong); }
+.contribution-card { max-width: 920px; margin-top: 18px; padding: 20px 22px; }
+.contribution-card .section-heading { font-size: 1.22rem; margin-bottom: 5px; }
+.contribution-card .section-description { font-size: .94rem; line-height: 1.58; margin-bottom: 14px; }
+.contribution-card .form-grid { gap: 10px; }
+.contribution-card .form-field label { font-size: .88rem; margin-bottom: 5px; }
+.contribution-card input[type="text"], .contribution-card input[type="url"], .contribution-card textarea { font-size: .94rem; padding: 10px 12px; }
+.contribution-card .file-input { padding: 8px; font-size: .88rem; }
+.contribution-card .record-button { padding: 9px 13px; font-size: .88rem; }
+.contribution-card .local-only-note { margin: 10px 0 0; color: var(--text-muted); font-size: .82rem; line-height: 1.55; }
+
 .section-heading { margin: 0 0 8px; font: 700 1.35rem Montserrat,sans-serif; }
 .section-description { color: var(--text-muted); font-size: 1rem; line-height: 1.65; margin: 0 0 18px; }
 .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
