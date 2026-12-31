@@ -18,9 +18,27 @@ const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[char]));
 
+const LEVEL_ICON_MARKS = {
+  1: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>',
+  2: '<path d="M3 7.5c2.2-2 4.2-2 6.4 0s4.2 2 6.4 0 4.2-2 5.2-1.1"/><path d="M3 12c2.2-2 4.2-2 6.4 0s4.2 2 6.4 0 4.2-2 5.2-1.1"/><path d="M3 16.5c2.2-2 4.2-2 6.4 0s4.2 2 6.4 0 4.2-2 5.2-1.1"/>',
+  3: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3.5 9h17M3.5 15h17"/>',
+  4: '<path d="M4 17c3-8 5-10 8-7s4 7 8 1"/><path d="m16.5 10.5 3.5.5-.5 3.5"/><circle cx="4" cy="17" r="1.3" fill="currentColor" stroke="none"/>',
+  5: '<path d="M3 12h3l2-5 4 10 3-8 2 3h4"/><path d="M5 4.5c2-1.5 4-1.5 6 0M13 19.5c2 1.5 4 1.5 6 0"/>',
+  6: '<circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.3 5.3-5.3 2.3 2.3-5.3z"/><path d="M12 2v2M22 12h-2M12 22v-2M2 12h2"/>',
+  7: '<circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 8.5 10.5 15M16 8.5 13.5 15M8.5 7h7"/>',
+  8: '<path d="m13.5 2.8-8 10h5l-.5 8.4 8-11h-5z"/>',
+  9: '<path d="M4 19c1-5 3-8 6-8 2.2 0 2.5 3 4.5 3 2 0 3-3 5.5-8"/><circle cx="4" cy="19" r="1.6"/><circle cx="10" cy="11" r="1.6"/><circle cx="14.5" cy="14" r="1.6"/><circle cx="20" cy="6" r="1.6"/>',
+  10: '<path d="M6.5 17.5h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.5-1 4.5 4.5 0 0 0 0 9z"/><path d="m17.5 3 .7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>'
+};
+
+function levelIcon(number) {
+  return `<svg class="level-icon-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LEVEL_ICON_MARKS[number] || ""}</svg>`;
+}
+
 function renderNav() {
   nav.innerHTML = levels.map(level => `
     <button class="level-link ${level.number === currentLevel ? "active" : ""}" data-level="${level.number}" type="button">
+      <span class="level-symbol" aria-hidden="true">${levelIcon(level.number)}</span>
       <span class="level-num">${String(level.number).padStart(2,"0")}</span>
       <span class="level-name">${escapeHTML(level.title)}</span>
     </button>`).join("");
@@ -116,9 +134,12 @@ function showLevel(number) {
 
   levelContent.innerHTML = `
     <header class="level-header">
-      <div class="level-kicker">NÍVEL ${String(level.number).padStart(2,"0")} · DEZ CAMADAS DA MÚSICA</div>
-      <h1>${escapeHTML(level.title)}</h1>
-      <p class="level-question">${escapeHTML(level.prompt)}</p>
+      <div class="level-symbol level-symbol-large" aria-hidden="true">${levelIcon(level.number)}</div>
+      <div class="level-header-copy">
+        <div class="level-kicker">NÍVEL ${String(level.number).padStart(2,"0")} · DEZ CAMADAS DA MÚSICA</div>
+        <h1>${escapeHTML(level.title)}</h1>
+        <p class="level-question">${escapeHTML(level.prompt)}</p>
+      </div>
     </header>
     <div class="examples-list">${level.examples.map((example, index) => exampleMarkup(level, example, index + 1)).join("")}</div>
     ${contributionMarkup(level)}
