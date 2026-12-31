@@ -8,14 +8,14 @@
 - Julia Wolfe — segundo link compartilhado: https://www.youtube.com/watch?v=bqMvQsDp4vA
 - Tchaikovsky — The Nutcracker, Pas de deux: https://www.youtube.com/watch?v=O71mstUeVuU
 - Jacob Mann — Kogi: https://youtu.be/QOLaY-ybd2c
-- Vivaldi — Concerto em Lá menor, RV 356: https://www.youtube.com/watch?v=39fVw936EQw (candidato; confirmar se é a mesma gravação do vídeo original)
+- Vivaldi — Concerto em Lá menor, RV 356: player incorporado com gravação alternativa da WQXR; o link original compartilhado bloqueia a incorporação.
 - Keco Brandão — Choro Meu: https://www.youtube.com/watch?v=k7sxmJmmwvE
+- Steve Reich — Duet: https://www.youtube.com/watch?v=KQT4CDpfN4k
+- Mussorgsky — Pictures at an Exhibition: The Gnome: https://www.youtube.com/watch?v=XwJMpQiqCm4 (Oslo Philharmonic / Semyon Bychkov; iniciar em 1:58, seção Gnomus).
 - Ravel — Quarteto em Fá maior, segundo movimento: https://www.youtube.com/watch?v=iIXpbfIvko8 (candidato não validado)
 - Liszt — vídeo de dois pianos enviado pelo usuário: https://youtu.be/oGvZZYUaOYo (a página e a duração devem ser conferidas antes de usar como link de player; o MP3 enviado é a fonte planejada para o player anônimo)
 
 ## Links ainda pendentes de recuperação ou conferência
-- Steve Reich — Duet (Kristjan Järvi / MDR Sinfonieorchester Leipzig)
-- Mussorgsky — Pictures at an Exhibition: The Gnome (Kirill Petrenko / Berlin Philharmonic)
 - Beethoven — Appassionata (Alexander Malofeev)
 - Fabiano do Nascimento — gravação em Oiso, Japão, outubro de 2025 (Vincent Moon / Petites Planètes)
 
