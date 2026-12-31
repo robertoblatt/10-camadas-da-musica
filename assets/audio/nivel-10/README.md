@@ -7,6 +7,6 @@ Nomes esperados:
 - `gershwin-rhapsody-in-blue.mp3` — alternativa anônima
 - `strauss-also-sprach-zarathustra.mp3` — alternativa anônima
 - `grieg-morning-mood.mp3` — alternativa anônima
-- `beatles-flying.mp3` — alternativa anônima
+- Não adicionar `beatles-flying.mp3`: essa amostra será incorporada diretamente do YouTube com autoria exposta.
 
 Os arquivos originais foram recebidos nesta conversa, mas não foram copiados para o GitHub nesta etapa. Não remover metadados de origem sem preservar um inventário interno de identificação; a interface pública deve apenas ocultar a identificação durante a escuta.
