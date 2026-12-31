@@ -24,8 +24,10 @@ Depois dos exemplos oficiais do nível:
 ## Nível 10 — Devaneio musical
 - Pergunta oficial: “Para onde esta música me leva?”
 - Exemplo principal: gravação de Liszt, versão para dois pianos, sem identificação antes da escuta.
-- Card alternativo: Gershwin (*Rhapsody in Blue*), Strauss (*Also sprach Zarathustra*), Grieg (*Morning Mood*) e Beatles (*Flying*).
-- Não mostrar título, artista ou compositor antes de o participante registrar sua experiência.
+- Card alternativo: quatro gravações anônimas em MP3 — Gershwin (*Rhapsody in Blue*), Strauss (*Also sprach Zarathustra*), Grieg (*Morning Mood*) e Liszt apenas como exemplo oficial.
+- Quinta amostra complementar: The Beatles — *Flying (Remastered 2009)*, incorporada do YouTube com autoria e título expostos.
+- Nas quatro gravações anônimas, não mostrar título, artista ou compositor antes do registro do participante.
+- Em *Flying*, a identificação é explícita desde o início, conforme decisão editorial do projeto.
 - Não sugerir possíveis interpretações ao participante.
 
 ## Persistência dos registros
