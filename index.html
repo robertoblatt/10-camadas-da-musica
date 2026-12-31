@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0714">
+  <meta name="description" content="Laboratório de Escuta — Dez Camadas da Música.">
+  <title>Dez Camadas da Música · Laboratório de Escuta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="#" id="home-link">
+        <span class="brand-mark" aria-hidden="true">10</span>
+        <span>
+          <strong>Dez Camadas</strong>
+          <small>Laboratório de Escuta</small>
+        </span>
+      </a>
+      <div class="sidebar-label">PERCURSO ORIGINAL</div>
+      <nav id="level-nav" class="level-nav"></nav>
+      <div class="sidebar-bottom">
+        <a href="https://youtu.be/blWnqtNxhYA" target="_blank" rel="noopener noreferrer">Vídeo de referência <span aria-hidden="true">↗</span></a>
+        <span class="sidebar-note">Inspirado em Nahre Sol</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">LABORATÓRIO DE ESCUTA</div>
+          <div class="topbar-title">Dez Camadas da Música</div>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema">◐ <span>Claro / escuro</span></button>
+      </header>
+
+      <section id="home-view" class="home-view">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">10 PERSPECTIVAS DE ESCUTA</div>
+            <h1>Como você<br><em>escuta</em> música?</h1>
+            <p>Uma experiência de escuta, percepção e imaginação. Ouça primeiro. Registre o que percebe. Só depois conheça as observações da pesquisadora.</p>
+            <button class="primary-button" id="start-button" type="button">Começar o percurso <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+            <div class="sound-core"><span>♪</span></div>
+            <div class="sound-line line-one"></div>
+            <div class="sound-line line-two"></div>
+            <div class="sound-line line-three"></div>
+          </div>
+        </div>
+        <div class="intro-grid">
+          <article class="info-card">
+            <span class="card-icon">01</span>
+            <h2>Escuta própria primeiro</h2>
+            <p>Suas impressões são registradas antes de aparecerem as observações de Nahre Sol.</p>
+          </article>
+          <article class="info-card">
+            <span class="card-icon">02</span>
+            <h2>Comparar, não acertar</h2>
+            <p>A comparação amplia a escuta. Não existe obrigação de chegar à mesma percepção da pesquisadora.</p>
+          </article>
+          <article class="info-card">
+            <span class="card-icon">03</span>
+            <h2>Compartilhar descobertas</h2>
+            <p>Ao final de cada nível, você pode indicar uma música e explicar por que deseja compartilhá-la.</p>
+          </article>
+        </div>
+        <div class="home-footnote">O percurso segue a ordem original dos dez níveis de Nahre Sol. Os exemplos alternativos aparecem em cards separados e opcionais.</div>
+      </section>
+
+      <section id="level-view" class="level-view" hidden>
+        <div id="level-content"></div>
+      </section>
+
+      <footer class="site-footer">
+        <span>Dez Camadas da Música</span>
+        <span>Laboratório de Escuta · versão de desenvolvimento</span>
+      </footer>
+    </main>
+  </div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
