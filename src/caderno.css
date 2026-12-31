@@ -300,3 +300,27 @@
 @media print {
   .cover-spread img { max-height: 145mm; }
 }
+
+/* Capa do Caderno: proporção integral e leitura editorial */
+.cover-spread {
+  width: min(100%, 1120px);
+  margin: 0 auto 30px;
+  display: flex;
+  justify-content: center;
+}
+.cover-spread img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 720px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 7px;
+}
+@media (min-width: 1200px) {
+  .cover-spread { width: min(100%, 1060px); }
+}
+@media (max-width: 760px) {
+  .cover-spread { width: 100%; margin-bottom: 22px; }
+  .cover-spread img { max-height: none; }
+}
