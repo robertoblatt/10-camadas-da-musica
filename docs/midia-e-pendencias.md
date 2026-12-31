@@ -57,8 +57,7 @@ Os tempos são segundos absolutos a partir do início do vídeo original de 16mi
 
 ## Áudios do Nível 10
 
-Os arquivos de áudio recebidos na conversa ainda não foram transferidos para o repositório:
-- Liszt — *A Faust Symphony / Mephistopheles*, versão para dois pianos.
+**Exemplo principal — Liszt:** o MP3 já foi enviado ao repositório em `assets/audio/nivel-10/áudio principal do Nível 10 — Liszt.mp3`. A aplicação utiliza esse arquivo local exclusivamente no card principal do Nível 10. O título e o compositor permanecem ocultos até o participante salvar sua impressão.
 - Gershwin — *Rhapsody in Blue*.
 - Richard Strauss — *Also sprach Zarathustra*, Op. 30.
 - Edvard Grieg — *Peer Gynt: Morning Mood*.
