@@ -58,7 +58,7 @@ function exampleMarkup(level, example, index, alt = false) {
   const id = `n${level.number}-${alt ? "alt-" : ""}${index}`;
   const answer = store[id]?.answer || "";
   const comparison = store[id]?.comparison || "";
-  const listenedSeconds = Number(store[id]?.listenedSeconds || 0);
+  const listenedSeconds = Number(store[id]?.verifiedListeningSeconds || 0);
   const listeningGate = Boolean(example.anonymous && example.audioPath);
   const identityReady = answer.trim().length > 0 && (!listeningGate || listenedSeconds >= 60);
   const identified = !example.anonymous || (Boolean(store[id]?.revealed) && identityReady);
@@ -66,7 +66,7 @@ function exampleMarkup(level, example, index, alt = false) {
     ? "Exemplo musical — identificação reservada"
     : [example.composer, example.title].filter(Boolean).join(" — ");
   const player = example.audioPath
-    ? `<div class="audio-shell"><div class="player-caption">${example.anonymous ? "Escuta sem identificação" : "Arquivo de áudio"}</div><audio controls preload="none" data-audio-id="${id}" src="./${escapeHTML(example.audioPath)}"></audio>${listeningGate ? `<p class="listening-progress" data-listening-progress="${id}">${Math.min(60, Math.floor(listenedSeconds))} de 60 segundos de escuta concluídos.</p>` : ""}<div class="audio-missing" hidden>O arquivo de áudio ainda não foi publicado neste repositório.</div></div>`
+    ? `<div class="audio-shell"><div class="player-caption">${example.anonymous ? "Escuta sem identificação" : "Arquivo de áudio"}</div><audio controls preload="metadata" data-audio-id="${id}" src="./${escapeHTML(example.audioPath)}"></audio>${listeningGate ? `<p class="listening-progress" data-listening-progress="${id}">${Math.min(60, Math.floor(listenedSeconds))} de 60 segundos de escuta concluídos.</p>` : ""}<div class="audio-missing" hidden>Não foi possível carregar este áudio. Verifique a conexão ou tente novamente mais tarde.</div></div>`
     : example.youtubeId
       ? `<div class="video-wrap"><iframe class="player-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(example.youtubeId)}?rel=0${example.youtubeStart ? `&start=${Number(example.youtubeStart)}` : ""}" title="Vídeo musical" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="video-fallback" href="https://www.youtube.com/watch?v=${encodeURIComponent(example.youtubeId)}" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a></div>`
       : `<div class="player-placeholder">Link individual do vídeo ainda pendente de conferência. O endereço não será inventado.</div>`;
@@ -79,7 +79,25 @@ function exampleMarkup(level, example, index, alt = false) {
     ? `<div class="observations"><h4>O que Nahre Sol observa</h4><p class="observation-note">Síntese didática das observações da pesquisadora, não uma transcrição literal.</p><p>${escapeHTML(example.observations)}</p><div class="compare-box"><strong>Compare com sua primeira impressão</strong><textarea data-comparison="${id}" rows="3" placeholder="O que coincide? O que você percebeu de outra maneira?">${escapeHTML(comparison)}</textarea><button class="record-button save-comparison" data-id="${id}" type="button">Salvar comparação</button></div></div>`
     : "";
   const revealIdentity = example.anonymous
-    ? `<button class="record-button reveal-identity" data-id="${id}" ${identityReady ? "" : "disabled"} type="button">${identified ? "Ocultar identificação" : "Revelar identificação da obra"}</button>${listeningGate && !identityReady ? `<p class="identity-lock-note" data-identity-lock="${id}">${answer.trim() ? "A identificação será liberada depois de completar 60 segundos de escuta." : "Escute pelo menos 60 segundos e salve sua impressão para revelar a identificação."}</p>` : ""}`
+    ? `<button class="record-button reveal-identity" data-id="${id}" ${identityReady ? "" : "disabled"} type="button">${identified ? "Ocultar identificação" : "Revelar identificação da obra"}</button>${listeningGate && !identityReady ? `<p class="identity-lock-note" data-identity-lock="${id}">${answer.trim() ? "A identificação será liberada depois de completar 60 segundos de reprodução efetiva." : "Escute pelo menos 60 segundos e salve sua impressão para revelar a identificação."}</p>` : ""}`
+    : "";
+  const revelation = identified && example.revelation
+    ? `<section class="revelation-panel" aria-label="Identificação e contexto da obra">
+        <header class="revelation-header"><h3>${escapeHTML(example.revelation.heading)}</h3><p>${escapeHTML(example.revelation.subtitle)}</p></header>
+        <div class="revelation-sections">
+          ${example.revelation.sections.map(section => `<section class="revelation-section"><h4>${escapeHTML(section.title)}</h4><p>${escapeHTML(section.body)}</p></section>`).join("")}
+        </div>
+        <div class="revelation-reflection">
+          <div class="revelation-reflection-kicker">UMA SEGUNDA REFLEXÃO · ENTRE A INTENÇÃO E A PERCEPÇÃO</div>
+          <h4>E agora, depois de conhecer a obra...</h4>
+          <p class="reflection-question">${escapeHTML(example.revelation.reflectionPrompt)}</p>
+          <p class="reflection-followup">${escapeHTML(example.revelation.reflectionFollowup)}</p>
+          <label class="form-label" for="reflection-${id}">Registre sua segunda reflexão</label>
+          <textarea id="reflection-${id}" data-reflection="${id}" rows="4" placeholder="O que mudou, se algo mudou, depois de conhecer a obra?">${escapeHTML(store[id]?.postRevealReflection || "")}</textarea>
+          <button class="record-button save-reflection" data-id="${id}" type="button">${store[id]?.postRevealReflection ? "Atualizar segunda reflexão" : "Salvar segunda reflexão"}</button>
+          <span class="record-status reflection-status" id="reflection-status-${id}">${store[id]?.postRevealReflection ? "Segunda reflexão salva neste navegador." : ""}</span>
+        </div>
+      </section>`
     : "";
   return `
     <article class="example-card" id="${id}">
@@ -87,11 +105,12 @@ function exampleMarkup(level, example, index, alt = false) {
       ${player}
       <label class="form-label" for="answer-${id}">Registre sua percepção antes de consultar as observações</label>
       <textarea id="answer-${id}" data-answer="${id}" rows="4" placeholder="Escreva livremente o que você percebeu...">${escapeHTML(answer)}</textarea>
-      <button class="record-button save-answer" data-id="${id}" type="button">Salvar minha impressão</button>
-      <span class="record-status" id="status-${id}">${answer ? "Impressão salva neste navegador." : ""}</span>
+      <button class="record-button save-answer ${answer ? "is-saved" : ""}" data-id="${id}" type="button">${answer ? "✓ Impressão salva · Atualizar" : "Salvar minha impressão"}</button>
+      <span class="record-status ${answer ? "is-visible" : ""}" id="status-${id}" role="status" aria-live="polite">${answer ? "✓ Impressão salva com sucesso neste navegador." : ""}</span>
       ${revealButton}
       ${observations}
       ${revealIdentity}
+      ${revelation}
     </article>`;
 }
 
@@ -221,9 +240,10 @@ function bindLevelEvents(level) {
     const field = levelContent.querySelector(`[data-answer="${id}"]`);
     store[id] ||= {};
     store[id].answer = field.value;
+    store[id].answerSavedAt = new Date().toISOString();
     saveStore();
     const status = document.getElementById(`status-${id}`);
-    if (status) status.textContent = "Impressão salva neste navegador.";
+    if (status) status.textContent = "✓ Impressão salva com sucesso neste navegador.";
     const unlocked = Boolean(field.value.trim());
     const reveal = levelContent.querySelector(`.reveal-observations[data-id="${id}"]`);
     const identity = levelContent.querySelector(`.reveal-identity[data-id="${id}"]`);
@@ -237,32 +257,42 @@ function bindLevelEvents(level) {
   levelContent.querySelectorAll("audio").forEach(audio => {
     const audioId = audio.dataset.audioId;
     let previousTime = audio.currentTime || 0;
-    if (audioId) audio.addEventListener("timeupdate", () => {
-      const currentTime = audio.currentTime || 0;
-      const delta = currentTime - previousTime;
-      previousTime = currentTime;
-      if (!audio.paused && !audio.seeking && delta > 0 && delta <= 1.25) {
-        store[audioId] ||= {};
-        store[audioId].listenedSeconds = Math.min(60, Number(store[audioId].listenedSeconds || 0) + delta);
-        saveStore();
-        const listened = Number(store[audioId].listenedSeconds || 0);
-        const progress = levelContent.querySelector(`[data-listening-progress="${audioId}"]`);
-        if (progress) progress.textContent = `${Math.min(60, Math.floor(listened))} de 60 segundos de escuta concluídos.`;
-        const answerSaved = Boolean(store[audioId]?.answer?.trim());
-        const ready = answerSaved && listened >= 60;
-        const identityButton = levelContent.querySelector(`.reveal-identity[data-id="${audioId}"]`);
-        if (identityButton) identityButton.disabled = !ready;
-        const lockNote = levelContent.querySelector(`[data-identity-lock="${audioId}"]`);
-        if (lockNote && ready) lockNote.remove();
-      }
-    });
-    audio.addEventListener("seeking", () => { previousTime = audio.currentTime || 0; });
-    audio.addEventListener("error", () => {
-      const shell = audio.closest(".audio-shell");
-      const message = shell?.querySelector(".audio-missing");
-      if (message) message.hidden = false;
-      audio.hidden = true;
-    });
+    if (audioId) {
+      audio.addEventListener("loadedmetadata", () => {
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) {
+          const message = audio.closest(".audio-shell")?.querySelector(".audio-missing");
+          if (message) message.hidden = false;
+          audio.hidden = true;
+        }
+      });
+      audio.addEventListener("timeupdate", () => {
+        const currentTime = audio.currentTime || 0;
+        const delta = currentTime - previousTime;
+        previousTime = currentTime;
+        const playable = audio.readyState >= 2 && Number.isFinite(audio.duration) && audio.duration > 0;
+        if (!audio.paused && !audio.seeking && playable && delta > 0 && delta <= 1.25) {
+          store[audioId] ||= {};
+          store[audioId].verifiedListeningSeconds = Math.min(60, Number(store[audioId].verifiedListeningSeconds || 0) + delta);
+          saveStore();
+          const listened = Number(store[audioId].verifiedListeningSeconds || 0);
+          const progress = levelContent.querySelector(`[data-listening-progress="${audioId}"]`);
+          if (progress) progress.textContent = `${Math.min(60, Math.floor(listened))} de 60 segundos de escuta concluídos.`;
+          const answerSaved = Boolean(store[audioId]?.answer?.trim());
+          const ready = answerSaved && listened >= 60;
+          const identityButton = levelContent.querySelector(`.reveal-identity[data-id="${audioId}"]`);
+          if (identityButton) identityButton.disabled = !ready;
+          const lockNote = levelContent.querySelector(`[data-identity-lock="${audioId}"]`);
+          if (lockNote && ready) lockNote.remove();
+        }
+      });
+      audio.addEventListener("seeking", () => { previousTime = audio.currentTime || 0; });
+      audio.addEventListener("error", () => {
+        const shell = audio.closest(".audio-shell");
+        const message = shell?.querySelector(".audio-missing");
+        if (message) message.hidden = false;
+        audio.hidden = true;
+      });
+    }
   });
 
   levelContent.querySelectorAll(".reveal-observations").forEach(button => button.addEventListener("click", () => {
@@ -272,6 +302,18 @@ function bindLevelEvents(level) {
     saveStore();
     showLevel(level.number);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+
+  levelContent.querySelectorAll(".save-reflection").forEach(button => button.addEventListener("click", () => {
+    const id = button.dataset.id;
+    const field = levelContent.querySelector(`[data-reflection="${id}"]`);
+    store[id] ||= {};
+    store[id].postRevealReflection = field?.value || "";
+    saveStore();
+    button.textContent = "✓ Segunda reflexão salva";
+    button.classList.add("is-saved");
+    const status = levelContent.querySelector(`#reflection-status-${id}`);
+    if (status) status.textContent = "✓ Segunda reflexão salva com sucesso neste navegador.";
   }));
 
   levelContent.querySelectorAll(".reveal-identity").forEach(button => button.addEventListener("click", () => {
