@@ -402,3 +402,22 @@ textarea:focus, input:focus { border-color: var(--accent-teal); box-shadow: 0 0 
 
 button, a, summary, input[type="file"] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--accent-teal); outline-offset: 3px; }
+
+
+/* Nível 10 — ficha de revelação e segunda reflexão */
+.revelation-panel { margin-top: 20px; padding: clamp(20px,2.8vw,30px); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: linear-gradient(145deg, rgba(157,123,255,.11), rgba(25,19,45,.82)); }
+.revelation-header { padding-bottom: 17px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 8px; }
+.revelation-header h3 { margin: 0; color: var(--text-main); font: 700 clamp(1.45rem,2.8vw,1.9rem)/1.2 Georgia,"Times New Roman",serif; letter-spacing: -.025em; }
+.revelation-header p { margin: 8px 0 0; color: var(--accent-teal); font: italic 500 1rem/1.5 Georgia,"Times New Roman",serif; }
+.revelation-section { padding: 14px 0 13px; border-bottom: 1px solid var(--border-subtle); }
+.revelation-section h4 { margin: 0 0 7px; color: var(--accent-teal); font: italic 600 1.16rem/1.3 Georgia,"Times New Roman",serif; }
+.revelation-section p { margin: 0; color: var(--text-muted); line-height: 1.72; }
+.revelation-reflection { margin-top: 20px; padding: clamp(17px,2.4vw,24px); border-radius: 14px; background: rgba(8,6,16,.42); border: 1px solid var(--border-subtle); }
+.revelation-reflection-kicker { margin-bottom: 8px; color: var(--accent-violet); font: 700 .68rem/1.4 Inter,system-ui,sans-serif; letter-spacing: .12em; }
+.revelation-reflection h4 { margin: 0 0 10px; color: var(--text-main); font: italic 600 1.28rem/1.35 Georgia,"Times New Roman",serif; }
+.revelation-reflection .reflection-question { margin: 0 0 8px; color: var(--text-main); font-weight: 600; }
+.revelation-reflection .reflection-followup { margin: 0 0 16px; color: var(--text-muted); }
+.record-status.is-visible { display: inline-block; padding: 5px 10px; border: 1px solid rgba(52,211,153,.35); border-radius: 8px; background: rgba(52,211,153,.09); color: var(--ok); font-weight: 600; }
+.record-button.is-saved { border-color: rgba(52,211,153,.55); color: var(--ok); }
+.listening-progress { margin: 2px 0 0; color: var(--text-muted); font-size: .82rem; }
+.audio-missing { color: var(--accent-amber); font-size: .88rem; }
