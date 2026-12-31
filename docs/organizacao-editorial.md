@@ -1,19 +1,29 @@
 # Organização editorial
 
 ## Princípio de preservação
-O percurso oficial segue exclusivamente a sequência das músicas e das perguntas do vídeo original de Nahre Sol. Não reorganizar os dez níveis nesta etapa.
+O percurso oficial segue a sequência das músicas e das perguntas do vídeo original de Nahre Sol. Não reorganizar os dez níveis nem substituir exemplos oficiais sem decisão editorial.
 
-## Ordem interna de cada exemplo
-1. Pergunta orientadora do nível.
-2. Player do exemplo musical.
-3. Registro livre das impressões do participante.
-4. A resposta fica preservada.
-5. Observações de Nahre Sol, apresentadas somente depois do registro.
-6. Comparação entre a percepção inicial e as observações da pesquisadora.
+## Sequência pedagógica de cada nível
+1. Cabeçalho com a pergunta orientadora.
+2. Cards de todos os exemplos oficiais daquele nível.
+3. Em cada card: player da música, campo de impressão pessoal, botão para salvar e, depois do registro, botão para revelar a síntese escrita das observações de Nahre Sol.
+4. A síntese escrita permanece dentro do card da música correspondente. Deve ser suficientemente desenvolvida para explicar o que a pesquisadora percebe, sem se apresentar como citação literal.
+5. Card compacto de contribuição musical, opcional e recolhido por padrão.
+6. Seção final de vídeo com um trecho do comentário original correspondente a cada exemplo oficial. Essa seção só libera os players quando todas as impressões dos exemplos oficiais do nível estiverem salvas.
+7. Depois da seção de vídeo, quando houver, card separado de exemplos alternativos, opcional e recolhido por padrão.
 
-Depois dos exemplos oficiais do nível:
-7. Contribuição musical do participante: título, intérprete/compositor, link ou arquivo e reflexão.
-8. Card separado de exemplos alternativos, opcional e recolhido por padrão.
+## Regra de liberação dos comentários em vídeo
+- A contagem considera apenas os exemplos oficiais do nível, nunca os exemplos alternativos.
+- Um exemplo é considerado concluído quando sua impressão foi salva no navegador.
+- Se houver 1 exemplo oficial, 1 impressão salva libera 1 trecho.
+- Se houver 2 exemplos oficiais, 2 impressões salvas liberam 2 trechos.
+- Se houver 3 exemplos oficiais, 3 impressões salvas liberam 3 trechos.
+- Se houver 4 exemplos oficiais, 4 impressões salvas liberam 4 trechos.
+- A contribuição musical é independente e nunca é pré-requisito.
+- Cada trecho deve usar o vídeo original de Nahre Sol, com início e fim delimitados por parâmetros de player (start/end).
+- Não reproduzir o vídeo integral como substituto de um trecho.
+- Não inventar os pontos de corte. Até que o início e o fim sejam conferidos, exibir a indicação de que a marcação está pendente.
+- Os campos usados em cada objeto de exemplo são `commentaryStart` e `commentaryEnd`, em segundos inteiros contados a partir do início do vídeo.
 
 ## Regras para os cards alternativos
 - Não misturar exemplos alternativos com o percurso oficial.
@@ -31,4 +41,4 @@ Depois dos exemplos oficiais do nível:
 - Não sugerir possíveis interpretações ao participante.
 
 ## Persistência dos registros
-Nesta primeira versão, as respostas ficam em localStorage no navegador utilizado. Isso não constitui coleta centralizada. A coleta compartilhada exigirá backend, autenticação/identificação conforme a decisão do projeto, armazenamento seguro e política de privacidade.
+Nesta versão, as respostas ficam em localStorage no navegador utilizado. Isso não constitui coleta centralizada. A coleta compartilhada exigirá backend, armazenamento seguro e política de privacidade.
