@@ -125,7 +125,7 @@ function analysisClipMarkup(level, example, index) {
   const end = Number.isInteger(example.commentaryEnd) ? example.commentaryEnd : null;
   const hasValidRange = start !== null && end !== null && end > start;
   const player = hasValidRange
-    ? `<div class="video-wrap"><iframe class="player-frame" src="https://www.youtube-nocookie.com/embed/blWnqtNxhYA?start=${start}&end=${end}&rel=0" title="Comentário de Nahre Sol — ${escapeHTML(label)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="video-fallback" href="https://youtu.be/blWnqtNxhYA?t=${start}" target="_blank" rel="noopener noreferrer">Abrir este trecho no YouTube</a></div>`
+    ? `<div class="video-wrap"><iframe class="player-frame" src="https://www.youtube-nocookie.com/embed/${referenceVideo.replace("https://youtu.be/", "")}?start=${start}&end=${end}&rel=0" title="Comentário de Nahre Sol — ${escapeHTML(label)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="video-fallback" href="https://youtu.be/blWnqtNxhYA?t=${start}" target="_blank" rel="noopener noreferrer">Abrir este trecho no YouTube</a></div>`
     : `<div class="commentary-clip-pending"><span class="clip-status">Marcação do trecho em conferência</span><p>O ponto exato em que Nahre Sol comenta este exemplo ainda precisa ser confirmado. O vídeo integral não será reproduzido aqui como substituto do trecho.</p></div>`;
   return `
     <article class="commentary-clip-card">
