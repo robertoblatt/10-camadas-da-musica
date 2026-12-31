@@ -55,3 +55,14 @@ O percurso oficial segue a sequência das músicas e das perguntas do vídeo ori
 ## Persistência dos registros
 
 As respostas ficam em localStorage no navegador utilizado. Isso não constitui coleta centralizada. A coleta compartilhada exigirá backend, armazenamento seguro e política de privacidade.
+
+
+## Revelação do exemplo principal do Nível 10
+
+- Após pelo menos 60 segundos efetivos de reprodução do MP3 e o salvamento da primeira impressão, o participante pode revelar a identificação.
+- A revelação apresenta Franz Liszt (1811–1886), *Mephistopheles — da Sinfonia Fausto*, em quatro blocos: O compositor, O contexto histórico, Sobre a obra e A intenção musical.
+- Os subtítulos usam tipografia serifada em itálico, diferenciada do corpo do texto.
+- Depois da ficha, apresentar a pergunta: “Em que medida as informações sobre a intenção musical se aproximam daquilo que você percebeu durante a escuta? Você ficou surpreso com essa descoberta ou já esperava por algo assim?” seguida de: “Sua percepção encontrou pontos de contato com a proposta do compositor ou seguiu por caminhos diferentes?”
+- A segunda reflexão é opcional e fica salva localmente no navegador.
+- A contagem dos 60 segundos deve considerar somente reprodução efetiva, com metadados de áudio válidos; contadores legados não podem liberar a identificação.
+- O salvamento da primeira impressão deve produzir confirmação visual inequívoca.
