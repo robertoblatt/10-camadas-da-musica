@@ -745,3 +745,65 @@ html:not([data-theme="light"]) .revelation-panel {
   font-size: .88rem;
   font-weight: 650;
 }
+
+
+/* Refinamento do tema claro — papel mais luminoso e hierarquia menos pesada */
+html[data-theme="light"] .revelation-panel {
+  --archive-paper: #fbfaf6;
+  --archive-paper-inset: #f6f4ed;
+  --archive-ink: #303633;
+  --archive-muted: #535b56;
+  --archive-heading: #456b65;
+  --archive-rule: rgba(65, 83, 75, .19);
+  background: #fbfaf6;
+  border-color: rgba(75, 88, 79, .22);
+  box-shadow: 0 8px 24px rgba(54, 49, 39, .055);
+}
+html[data-theme="light"] .revelation-reflection {
+  background: #f6f4ed;
+  border-color: rgba(65, 83, 75, .18);
+  border-left-color: #66857b;
+}
+html[data-theme="light"] .revelation-reflection-kicker {
+  color: #657c72;
+  font-size: .68rem;
+  letter-spacing: .105em;
+}
+html[data-theme="light"] .revelation-reflection h4 {
+  color: #303633;
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: -.015em;
+}
+html[data-theme="light"] .revelation-reflection .reflection-question {
+  color: #343b37;
+  font-size: 1.04rem;
+  font-weight: 500;
+  line-height: 1.72;
+}
+html[data-theme="light"] .revelation-reflection .reflection-followup {
+  color: #535b56;
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.72;
+}
+html[data-theme="light"] .revelation-reflection .form-label {
+  color: #456b65;
+  font-size: 1rem;
+  font-weight: 600;
+}
+html[data-theme="light"] .revelation-reflection textarea {
+  background: #fffefa;
+  border-color: rgba(65, 83, 75, .2);
+  color: #303633;
+  font-size: 1rem;
+}
+html[data-theme="light"] .revelation-reflection .record-button {
+  color: #3e625a;
+  background: transparent;
+  border-color: rgba(62, 98, 90, .32);
+  font-weight: 600;
+}
+html[data-theme="light"] .revelation-reflection .record-button:hover {
+  background: rgba(62, 98, 90, .07);
+}
