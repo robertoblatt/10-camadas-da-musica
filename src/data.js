@@ -4,7 +4,7 @@ export const levels = [
   {
     number: 1, title: "Capturando a atenção", prompt: "O que naturalmente chama sua atenção?",
     examples: [
-      { title: "Concerto em Lá menor, RV 356", composer: "Antonio Vivaldi", performer: "Avi Avital e Venice Baroque Orchestra", youtubeId: "39fVw936EQw", linkStatus: "candidato", observations: "Nahre Sol percebe imediatamente o andamento rápido e a sensação de urgência." },
+      { title: "Concerto em Lá menor, RV 356", composer: "Antonio Vivaldi", performer: "Avi Avital e Venice Baroque Orchestra", youtubeId: "p-cRtKu0UD0", blockedYoutubeId: "39fVw936EQw", linkStatus: "substituição por vídeo WQXR", observations: "Nahre Sol percebe imediatamente o andamento rápido e a sensação de urgência." },
       { title: "Duet", composer: "Steve Reich", performer: "Kristjan Järvi; MDR Sinfonieorchester Leipzig", youtubeId: null, linkStatus: "pendente", observations: "A atenção de Nahre Sol é atraída pela sensação de ar e vento." },
       { title: "Pictures at an Exhibition: The Gnome", composer: "Modest Mussorgsky", performer: "Kirill Petrenko; Berlin Philharmonic", youtubeId: null, linkStatus: "pendente", observations: "Nahre Sol nota imediatamente que as alturas são graves." }
     ]
