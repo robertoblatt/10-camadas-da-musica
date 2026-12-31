@@ -601,7 +601,7 @@ html[data-theme="light"] .revelation-reflection .record-button {
   font: italic 1.12rem/1.5 Georgia, "Times New Roman", serif;
 }
 .revelation-section {
-  max-width: 82ch;
+  max-width: 78ch;
   padding: 19px 0 17px;
   border-bottom: 1px solid var(--rule);
 }
