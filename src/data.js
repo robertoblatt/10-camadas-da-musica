@@ -90,7 +90,7 @@ export const levels = [
       { title: "Rhapsody in Blue", composer: "George Gershwin", audioPath: "assets/audio/nivel-10/gershwin-rhapsody-in-blue.mp3", anonymous: true },
       { title: "Also sprach Zarathustra", composer: "Richard Strauss", audioPath: "assets/audio/nivel-10/strauss-also-sprach-zarathustra.mp3", anonymous: true },
       { title: "Morning Mood", composer: "Edvard Grieg", audioPath: "assets/audio/nivel-10/grieg-morning-mood.mp3", anonymous: true },
-      { title: "Flying", composer: "The Beatles", audioPath: "assets/audio/nivel-10/beatles-flying.mp3", anonymous: true }
+      { title: "Flying (Remastered 2009)", composer: "The Beatles", performer: "The Beatles", album: "Magical Mystery Tour", youtubeId: "Z1ONJQLdZrk", linkStatus: "YouTube oficial/distribuído pela Universal Music Group", anonymous: false }
     ]
   }
 ];
