@@ -680,3 +680,68 @@ html:not([data-theme="light"]) .revelation-panel {
   .revelation-section p { font-size: 1rem; line-height: 1.7; }
   .revelation-reflection { padding: 18px 14px; }
 }
+
+ 
+/* Ajuste tipográfico — continuidade editorial da ficha de revelação */
+.revelation-panel,
+.revelation-panel p,
+.revelation-panel h3,
+.revelation-panel h4,
+.revelation-panel label,
+.revelation-panel textarea {
+  font-family: Georgia, "Times New Roman", serif;
+}
+.revelation-header::before,
+.revelation-reflection-kicker {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+.revelation-header h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+}
+.revelation-header p {
+  font-family: Georgia, "Times New Roman", serif;
+}
+.revelation-section h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+}
+.revelation-section p {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.04rem;
+  line-height: 1.78;
+}
+.revelation-reflection h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+}
+.revelation-reflection .reflection-question {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.7;
+}
+.revelation-reflection .reflection-followup {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+.revelation-reflection .form-label {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+.revelation-reflection textarea {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.revelation-reflection .record-button {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: .88rem;
+  font-weight: 650;
+}
