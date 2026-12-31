@@ -96,6 +96,9 @@ html[data-theme="light"] .sidebar { background: rgba(255,255,255,.84); }
 .player-frame { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 12px; background: #080610; }
 .audio-shell { display: grid; gap: 9px; padding: 15px; border-radius: 13px; background: rgba(8,6,16,.7); border: 1px solid var(--border-subtle); }
 .audio-shell audio { width: 100%; }
+.player-caption { color: var(--accent-teal); font-size: .78rem; font-weight: 700; }
+.audio-missing { color: var(--text-muted); font-size: .8rem; padding: 8px 0; }
+.record-button:disabled { opacity: .42; cursor: not-allowed; }
 .player-placeholder { padding: 25px; text-align: center; color: var(--text-muted); background: rgba(8,6,16,.35); border: 1px dashed var(--border-strong); border-radius: 12px; font-size: .85rem; }
 textarea, input[type="text"], input[type="url"] { width: 100%; color: var(--text-main); background: rgba(8,6,16,.38); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px 13px; outline: none; }
 html[data-theme="light"] textarea, html[data-theme="light"] input { background: #fff; }
