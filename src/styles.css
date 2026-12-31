@@ -145,6 +145,42 @@ textarea:focus, input:focus { border-color: var(--accent-teal); box-shadow: 0 0 
 .contribution-card .file-input { padding: 8px; font-size: .88rem; }
 .contribution-card .record-button { padding: 9px 13px; font-size: .88rem; }
 .contribution-card .local-only-note { margin: 10px 0 0; color: var(--text-muted); font-size: .82rem; line-height: 1.55; }
+.contribution-card-compact { max-width: 860px; padding: 15px 18px; margin-top: 18px; margin-bottom: 18px; }
+.contribution-details > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 3px 0; }
+.contribution-details > summary::-webkit-details-marker { display: none; }
+.contribution-details > summary strong { display: block; color: var(--text-main); font: 700 1rem Montserrat,sans-serif; }
+.contribution-details > summary small { display: block; margin-top: 3px; color: var(--text-muted); font-size: .86rem; }
+.contribution-toggle { flex: 0 0 auto; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--border-subtle); border-radius: 9px; color: var(--accent-teal); font-size: 1.15rem; transition: transform .18s ease; }
+.contribution-details[open] .contribution-toggle { transform: rotate(45deg); }
+.contribution-fields { padding-top: 12px; }
+.contribution-card-compact .section-description { font-size: .9rem; line-height: 1.55; margin-bottom: 12px; }
+.contribution-card-compact .form-grid { gap: 9px; }
+.contribution-card-compact .form-field.full { grid-column: 1 / -1; }
+.contribution-card-compact .form-field label { font-size: .85rem; margin-bottom: 4px; }
+.contribution-card-compact input[type="text"], .contribution-card-compact input[type="url"], .contribution-card-compact textarea { font-size: .9rem; padding: 9px 11px; }
+.contribution-card-compact .file-input { padding: 7px; font-size: .84rem; }
+.contribution-card-compact .record-button { font-size: .85rem; padding: 8px 12px; }
+.contribution-card-compact .local-only-note { font-size: .78rem; }
+.observations .observation-note { margin: 0 0 8px; color: var(--accent-teal); font-size: .8rem; line-height: 1.45; }
+.analysis-video-section { width: 100%; max-width: 1020px; margin: 24px auto 30px; padding: clamp(20px,2.8vw,28px); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: linear-gradient(145deg,rgba(32,23,58,.96),rgba(20,15,36,.96)); }
+.analysis-video-section > .level-kicker { margin-bottom: 7px; }
+.analysis-video-section .section-heading { margin: 0 0 9px; }
+.analysis-video-section > p { color: var(--text-muted); font-size: .98rem; line-height: 1.65; margin: 0 0 16px; }
+.analysis-video-locked { padding: 18px 21px; }
+.analysis-video-locked > p { margin-bottom: 12px; font-size: .9rem; }
+.analysis-progress { display: grid; gap: 7px; max-width: 520px; }
+.analysis-progress-label { color: var(--accent-teal); font-size: .83rem; font-weight: 700; }
+.analysis-progress-track { display: block; overflow: hidden; height: 7px; border-radius: 99px; background: rgba(255,255,255,.1); }
+.analysis-progress-track > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,var(--accent-violet),var(--accent-teal)); transition: width .25s ease; }
+.commentary-clips { display: grid; gap: 16px; }
+.commentary-clip-card { padding: 16px; border: 1px solid var(--border-subtle); border-radius: 13px; background: rgba(8,6,16,.22); }
+.commentary-clip-heading { margin-bottom: 10px; }
+.commentary-clip-number { color: var(--accent-violet); font: 700 .76rem Montserrat,sans-serif; letter-spacing: .08em; }
+.commentary-clip-heading h3 { margin: 3px 0 0; font: 700 1rem/1.4 Montserrat,sans-serif; }
+.commentary-clip-pending { padding: 15px 17px; border: 1px dashed var(--border-strong); border-radius: 10px; background: rgba(8,6,16,.2); }
+.clip-status { color: var(--accent-amber); font-size: .82rem; font-weight: 700; }
+.commentary-clip-pending p { margin: 6px 0 0; color: var(--text-muted); font-size: .87rem; line-height: 1.55; }
+
 
 .section-heading { margin: 0 0 8px; font: 700 1.35rem Montserrat,sans-serif; }
 .section-description { color: var(--text-muted); font-size: 1rem; line-height: 1.65; margin: 0 0 18px; }
