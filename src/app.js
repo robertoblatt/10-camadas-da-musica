@@ -73,7 +73,7 @@ function exampleMarkup(level, example, index, alt = false) {
     ? `<button class="record-button reveal-observations" data-id="${id}" ${unlocked ? "" : "disabled"} type="button">${store[id]?.observationsOpen ? "Ocultar observações de Nahre Sol" : "Revelar observações de Nahre Sol"}</button>`
     : "";
   const observations = store[id]?.observationsOpen && unlocked
-    ? `<div class="observations"><h4>Observações de Nahre Sol</h4><p>${escapeHTML(example.observations)}</p><div class="compare-box"><strong>Compare com sua primeira impressão</strong><textarea data-comparison="${id}" rows="3" placeholder="O que coincide? O que você percebeu de outra maneira?">${escapeHTML(comparison)}</textarea><button class="record-button save-comparison" data-id="${id}" type="button">Salvar comparação</button></div></div>`
+    ? `<div class="observations"><h4>O que Nahre Sol observa</h4><p class="observation-note">Síntese didática das observações da pesquisadora, não uma transcrição literal.</p><p>${escapeHTML(example.observations)}</p><div class="compare-box"><strong>Compare com sua primeira impressão</strong><textarea data-comparison="${id}" rows="3" placeholder="O que coincide? O que você percebeu de outra maneira?">${escapeHTML(comparison)}</textarea><button class="record-button save-comparison" data-id="${id}" type="button">Salvar comparação</button></div></div>`
     : "";
   const revealIdentity = example.anonymous
     ? `<button class="record-button reveal-identity" data-id="${id}" ${unlocked ? "" : "disabled"} type="button">${identified ? "Ocultar identificação" : "Revelar identificação da obra"}</button>`
@@ -94,19 +94,76 @@ function exampleMarkup(level, example, index, alt = false) {
 
 function contributionMarkup(level) {
   return `
-    <section class="contribution-card">
+    <section class="contribution-card contribution-card-compact">
       <div class="level-kicker">PARTICIPAÇÃO OPCIONAL</div>
-      <h2 class="section-heading">Compartilhe uma música, se quiser</h2>
-      <p class="section-description">Se quiser, você pode indicar uma música relacionada a este nível e contar brevemente por que a escolheu. Esta etapa é opcional: pode seguir o percurso normalmente sem preencher nada.</p>
-      <div class="form-grid">
-        <div class="form-field"><label for="contrib-title">Título da música</label><input id="contrib-title" type="text" placeholder="Título"></div>
-        <div class="form-field"><label for="contrib-artist">Intérprete / compositor</label><input id="contrib-artist" type="text" placeholder="Nome do artista"></div>
-        <div class="form-field full"><label for="contrib-link">Link da música</label><input id="contrib-link" type="url" placeholder="https://..."></div>
-        <div class="form-field full"><label for="contrib-file">Ou selecione um arquivo de áudio</label><input class="file-input" id="contrib-file" type="file" accept="audio/*"></div>
-        <div class="form-field full"><label for="contrib-note">Por que você escolheu esta música? (opcional)</label><textarea id="contrib-note" rows="2" placeholder="Sua reflexão, se quiser..."></textarea></div>
+      <details class="contribution-details">
+        <summary>
+          <span><strong>Compartilhe uma música, se quiser</strong><small>Uma contribuição livre, sem obrigação de preencher.</small></span>
+          <span class="contribution-toggle" aria-hidden="true">＋</span>
+        </summary>
+        <div class="contribution-fields">
+          <p class="section-description">Se quiser, indique uma música relacionada a este nível e conte brevemente por que a escolheu. Você pode seguir o percurso normalmente sem participar desta etapa.</p>
+          <div class="form-grid">
+            <div class="form-field"><label for="contrib-title">Título da música</label><input id="contrib-title" type="text" placeholder="Título"></div>
+            <div class="form-field"><label for="contrib-artist">Intérprete / compositor</label><input id="contrib-artist" type="text" placeholder="Nome do artista"></div>
+            <div class="form-field full"><label for="contrib-link">Link da música</label><input id="contrib-link" type="url" placeholder="https://..."></div>
+            <div class="form-field full"><label for="contrib-file">Ou selecione um arquivo de áudio</label><input class="file-input" id="contrib-file" type="file" accept="audio/*"></div>
+            <div class="form-field full"><label for="contrib-note">Por que você escolheu esta música? (opcional)</label><textarea id="contrib-note" rows="2" placeholder="Sua reflexão, se quiser..."></textarea></div>
+          </div>
+          <button class="record-button" id="save-contribution" type="button">Registrar contribuição neste dispositivo</button>
+          <p class="local-only-note">Nesta versão, o registro fica apenas neste navegador. O arquivo selecionado não é enviado ao servidor; o envio coletivo ainda depende de uma base de dados.</p>
+        </div>
+      </details>
+    </section>`;
+}
+
+function analysisClipMarkup(level, example, index) {
+  const label = example.anonymous
+    ? `Exemplo ${index} — identificação reservada`
+    : [example.composer, example.title].filter(Boolean).join(" — ");
+  const start = Number.isInteger(example.commentaryStart) ? example.commentaryStart : null;
+  const end = Number.isInteger(example.commentaryEnd) ? example.commentaryEnd : null;
+  const hasValidRange = start !== null && end !== null && end > start;
+  const player = hasValidRange
+    ? `<div class="video-wrap"><iframe class="player-frame" src="https://www.youtube-nocookie.com/embed/blWnqtNxhYA?start=${start}&end=${end}&rel=0" title="Comentário de Nahre Sol — ${escapeHTML(label)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="video-fallback" href="https://youtu.be/blWnqtNxhYA?t=${start}" target="_blank" rel="noopener noreferrer">Abrir este trecho no YouTube</a></div>`
+    : `<div class="commentary-clip-pending"><span class="clip-status">Marcação do trecho em conferência</span><p>O ponto exato em que Nahre Sol comenta este exemplo ainda precisa ser confirmado. O vídeo integral não será reproduzido aqui como substituto do trecho.</p></div>`;
+  return `
+    <article class="commentary-clip-card">
+      <div class="commentary-clip-heading">
+        <span class="commentary-clip-number">EXEMPLO ${index}</span>
+        <h3>${escapeHTML(label)}</h3>
       </div>
-      <button class="record-button" id="save-contribution" type="button">Registrar contribuição neste dispositivo</button>
-      <p class="local-only-note">Nesta versão inicial, o registro fica apenas neste navegador. O envio coletivo para uma base de dados será implementado em uma etapa posterior. O arquivo selecionado não é enviado ao servidor.</p>
+      ${player}
+    </article>`;
+}
+
+function analysisVideoMarkup(level) {
+  const total = level.examples.length;
+  const saved = level.examples.reduce((count, example, index) => {
+    const id = `n${level.number}-${index + 1}`;
+    return count + (store[id]?.answer?.trim() ? 1 : 0);
+  }, 0);
+  const complete = saved === total;
+  if (!complete) {
+    return `
+      <section class="analysis-video-section analysis-video-locked" aria-labelledby="analysis-video-heading">
+        <div class="level-kicker">SEGUNDA ESCUTA · VÍDEO DA PESQUISADORA</div>
+        <h2 class="section-heading" id="analysis-video-heading">Veja como Nahre Sol analisa estes exemplos</h2>
+        <p>Depois de registrar sua impressão em todos os ${total} ${total === 1 ? "exemplo" : "exemplos"} deste nível, serão liberados, aqui embaixo, os trechos correspondentes do vídeo original — um trecho para cada música.</p>
+        <div class="analysis-progress" role="status">
+          <span class="analysis-progress-label">${saved} de ${total} impressões registradas</span>
+          <span class="analysis-progress-track"><span style="width:${Math.round(saved / total * 100)}%"></span></span>
+        </div>
+      </section>`;
+  }
+  return `
+    <section class="analysis-video-section" aria-labelledby="analysis-video-heading">
+      <div class="level-kicker">SEGUNDA ESCUTA · VÍDEO DA PESQUISADORA</div>
+      <h2 class="section-heading" id="analysis-video-heading">Como Nahre Sol analisa estes exemplos</h2>
+      <p class="analysis-video-intro">Você registrou suas impressões em todos os exemplos deste nível. Agora, veja os comentários correspondentes no vídeo original. Cada player será limitado ao trecho que trata daquela música.</p>
+      <div class="commentary-clips">
+        ${level.examples.map((example, index) => analysisClipMarkup(level, example, index + 1)).join("")}
+      </div>
     </section>`;
 }
 
@@ -124,7 +181,7 @@ function alternativesMarkup(level) {
     </section>`;
 }
 
-function showLevel(number) {
+function showLevel(number, scrollToTop = true) {
   const level = levels.find(item => item.number === number);
   if (!level) return;
   currentLevel = number;
@@ -143,6 +200,7 @@ function showLevel(number) {
     </header>
     <div class="examples-list">${level.examples.map((example, index) => exampleMarkup(level, example, index + 1)).join("")}</div>
     ${contributionMarkup(level)}
+    ${analysisVideoMarkup(level)}
     ${alternativesMarkup(level)}
     <div class="level-footer">
       <button class="nav-button" id="previous-level" type="button" ${number === 1 ? "disabled" : ""}>← Nível anterior</button>
@@ -150,7 +208,7 @@ function showLevel(number) {
     </div>`;
 
   bindLevelEvents(level);
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (scrollToTop) window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function bindLevelEvents(level) {
@@ -167,6 +225,9 @@ function bindLevelEvents(level) {
     const identity = levelContent.querySelector(`.reveal-identity[data-id="${id}"]`);
     if (reveal) reveal.disabled = !unlocked;
     if (identity) identity.disabled = !unlocked;
+    const scrollY = window.scrollY;
+    showLevel(level.number, false);
+    window.scrollTo({ top: scrollY, behavior: "auto" });
   }));
 
   levelContent.querySelectorAll("audio").forEach(audio => {
