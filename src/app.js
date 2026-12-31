@@ -1,0 +1,204 @@
+import { levels, referenceVideo } from "./data.js";
+
+const nav = document.querySelector("#level-nav");
+const homeView = document.querySelector("#home-view");
+const levelView = document.querySelector("#level-view");
+const levelContent = document.querySelector("#level-content");
+const themeToggle = document.querySelector("#theme-toggle");
+let currentLevel = 1;
+
+const storageKey = "dez-camadas-da-musica-v1";
+const readStore = () => {
+  try { return JSON.parse(localStorage.getItem(storageKey) || "{}"); }
+  catch { return {}; }
+};
+const store = readStore();
+const saveStore = () => localStorage.setItem(storageKey, JSON.stringify(store));
+const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[char]));
+
+function renderNav() {
+  nav.innerHTML = levels.map(level => `
+    <button class="level-link ${level.number === currentLevel ? "active" : ""}" data-level="${level.number}" type="button">
+      <span class="level-num">${String(level.number).padStart(2,"0")}</span>
+      <span class="level-name">${escapeHTML(level.title)}</span>
+    </button>`).join("");
+  nav.querySelectorAll("[data-level]").forEach(button => {
+    button.addEventListener("click", () => showLevel(Number(button.dataset.level)));
+  });
+}
+
+function showHome() {
+  homeView.hidden = false;
+  levelView.hidden = true;
+  nav.querySelectorAll(".level-link").forEach(button => button.classList.remove("active"));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function exampleMarkup(level, example, index, alt = false) {
+  const id = `n${level.number}-${alt ? "alt-" : ""}${index}`;
+  const answer = store[id]?.answer || "";
+  const comparison = store[id]?.comparison || "";
+  const identified = !example.anonymous || store[id]?.revealed;
+  const heading = example.anonymous && !identified
+    ? "Exemplo musical — identificação reservada"
+    : [example.composer, example.title].filter(Boolean).join(" — ");
+  const player = example.audioPath
+    ? `<div class="audio-shell"><div class="player-caption">${example.anonymous ? "Escuta sem identificação" : "Arquivo de áudio"}</div><audio controls preload="none" src="./${escapeHTML(example.audioPath)}"></audio><div class="audio-missing" hidden>O arquivo de áudio ainda não foi publicado neste repositório.</div></div>`
+    : example.youtubeId
+      ? `<div class="video-wrap"><iframe class="player-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(example.youtubeId)}?rel=0" title="Vídeo musical" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
+      : `<div class="player-placeholder">Link individual do vídeo ainda pendente de conferência. O endereço não será inventado.</div>`;
+  const hasObservations = Boolean(example.observations);
+  const unlocked = answer.trim().length > 0;
+  const revealButton = hasObservations
+    ? `<button class="record-button reveal-observations" data-id="${id}" ${unlocked ? "" : "disabled"} type="button">${store[id]?.observationsOpen ? "Ocultar observações de Nahre Sol" : "Revelar observações de Nahre Sol"}</button>`
+    : "";
+  const observations = store[id]?.observationsOpen && unlocked
+    ? `<div class="observations"><h4>Observações de Nahre Sol</h4><p>${escapeHTML(example.observations)}</p><div class="compare-box"><strong>Compare com sua primeira impressão</strong><textarea data-comparison="${id}" rows="3" placeholder="O que coincide? O que você percebeu de outra maneira?">${escapeHTML(comparison)}</textarea><button class="record-button save-comparison" data-id="${id}" type="button">Salvar comparação</button></div></div>`
+    : "";
+  const revealIdentity = example.anonymous
+    ? `<button class="record-button reveal-identity" data-id="${id}" type="button">${identified ? "Ocultar identificação" : "Revelar identificação da obra"}</button>`
+    : "";
+  return `
+    <article class="example-card" id="${id}">
+      <div class="example-heading"><div><div class="example-index">${alt ? "COMPLEMENTAR" : `EXEMPLO ${index + 1}`}</div><h3 class="example-title">${escapeHTML(heading)}</h3><p class="example-credit">${example.anonymous && !identified ? "A identificação será revelada somente depois da escuta." : escapeHTML(example.performer || "")}</p></div></div>
+      ${player}
+      <label class="form-label" for="answer-${id}">Registre sua percepção antes de consultar as observações</label>
+      <textarea id="answer-${id}" data-answer="${id}" rows="4" placeholder="Escreva livremente o que você percebeu...">${escapeHTML(answer)}</textarea>
+      <button class="record-button save-answer" data-id="${id}" type="button">Salvar minha impressão</button>
+      <span class="record-status" id="status-${id}">${answer ? "Impressão salva neste navegador." : ""}</span>
+      ${revealButton}
+      ${observations}
+      ${revealIdentity}
+    </article>`;
+}
+
+function contributionMarkup(level) {
+  return `
+    <section class="contribution-card">
+      <div class="level-kicker">SUA CONTRIBUIÇÃO</div>
+      <h2 class="section-heading">Compartilhe uma música</h2>
+      <p class="section-description">Você conhece uma música que gostaria de apresentar relacionada a este nível?</p>
+      <div class="form-grid">
+        <div class="form-field"><label for="contrib-title">Título da música</label><input id="contrib-title" type="text" placeholder="Título"></div>
+        <div class="form-field"><label for="contrib-artist">Intérprete / compositor</label><input id="contrib-artist" type="text" placeholder="Nome do artista"></div>
+        <div class="form-field full"><label for="contrib-link">Link da música</label><input id="contrib-link" type="url" placeholder="https://..."></div>
+        <div class="form-field full"><label for="contrib-file">Ou selecione um arquivo de áudio</label><input class="file-input" id="contrib-file" type="file" accept="audio/*"></div>
+        <div class="form-field full"><label for="contrib-note">Por que deseja compartilhar esta música?</label><textarea id="contrib-note" rows="3" placeholder="Sua reflexão..."></textarea></div>
+      </div>
+      <button class="record-button" id="save-contribution" type="button">Registrar contribuição neste dispositivo</button>
+      <p class="local-only-note">Nesta versão inicial, o registro fica apenas neste navegador. O envio coletivo para uma base de dados será implementado em uma etapa posterior. O arquivo selecionado não é enviado ao servidor.</p>
+    </section>`;
+}
+
+function alternativesMarkup(level) {
+  if (!level.alternatives?.length) return "";
+  return `
+    <section class="alternatives-card">
+      <details class="accordion">
+        <summary><span>Quer explorar outros exemplos?</span><span aria-hidden="true">＋</span></summary>
+        <div class="accordion-body">
+          <p class="section-description">Exemplos opcionais, separados do percurso oficial. A identificação fica reservada durante a escuta.</p>
+          ${level.alternatives.map((example, index) => exampleMarkup(level, example, index + 1, true)).join("")}
+        </div>
+      </details>
+    </section>`;
+}
+
+function showLevel(number) {
+  const level = levels.find(item => item.number === number);
+  if (!level) return;
+  currentLevel = number;
+  homeView.hidden = true;
+  levelView.hidden = false;
+  renderNav();
+
+  levelContent.innerHTML = `
+    <header class="level-header">
+      <div class="level-kicker">NÍVEL ${String(level.number).padStart(2,"0")} · DEZ CAMADAS DA MÚSICA</div>
+      <h1>${escapeHTML(level.title)}</h1>
+      <p class="level-question">${escapeHTML(level.prompt)}</p>
+    </header>
+    <div class="examples-list">${level.examples.map((example, index) => exampleMarkup(level, example, index + 1)).join("")}</div>
+    ${contributionMarkup(level)}
+    ${alternativesMarkup(level)}
+    <div class="level-footer">
+      <button class="nav-button" id="previous-level" type="button" ${number === 1 ? "disabled" : ""}>← Nível anterior</button>
+      <button class="nav-button" id="next-level" type="button" ${number === 10 ? "disabled" : ""}>Próximo nível →</button>
+    </div>`;
+
+  bindLevelEvents(level);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function bindLevelEvents(level) {
+  levelContent.querySelectorAll(".save-answer").forEach(button => button.addEventListener("click", () => {
+    const id = button.dataset.id;
+    const field = levelContent.querySelector(`[data-answer="${id}"]`);
+    store[id] ||= {};
+    store[id].answer = field.value;
+    saveStore();
+    const status = document.getElementById(`status-${id}`);
+    if (status) status.textContent = "Impressão salva neste navegador.";
+    const reveal = levelContent.querySelector(`.reveal-observations[data-id="${id}"]`);
+    if (reveal) reveal.disabled = !field.value.trim();
+  }));
+
+  levelContent.querySelectorAll(".reveal-observations").forEach(button => button.addEventListener("click", () => {
+    const id = button.dataset.id;
+    store[id] ||= {};
+    store[id].observationsOpen = !store[id].observationsOpen;
+    saveStore();
+    showLevel(level.number);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+
+  levelContent.querySelectorAll(".reveal-identity").forEach(button => button.addEventListener("click", () => {
+    const id = button.dataset.id;
+    store[id] ||= {};
+    store[id].revealed = !store[id].revealed;
+    saveStore();
+    showLevel(level.number);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+
+  levelContent.querySelectorAll(".save-comparison").forEach(button => button.addEventListener("click", () => {
+    const id = button.dataset.id;
+    store[id] ||= {};
+    store[id].comparison = levelContent.querySelector(`[data-comparison="${id}"]`)?.value || "";
+    saveStore();
+    button.textContent = "Comparação salva";
+  }));
+
+  document.querySelector("#save-contribution")?.addEventListener("click", () => {
+    const contribution = {
+      title: document.querySelector("#contrib-title").value.trim(),
+      artist: document.querySelector("#contrib-artist").value.trim(),
+      link: document.querySelector("#contrib-link").value.trim(),
+      note: document.querySelector("#contrib-note").value.trim(),
+      filename: document.querySelector("#contrib-file").files?.[0]?.name || "",
+      level: level.number,
+      createdAt: new Date().toISOString()
+    };
+    store.contributions ||= [];
+    store.contributions.push(contribution);
+    saveStore();
+    const button = document.querySelector("#save-contribution");
+    button.textContent = "Contribuição registrada neste dispositivo";
+  });
+
+  document.querySelector("#previous-level")?.addEventListener("click", () => showLevel(level.number - 1));
+  document.querySelector("#next-level")?.addEventListener("click", () => showLevel(level.number + 1));
+}
+
+document.querySelector("#home-link").addEventListener("click", event => { event.preventDefault(); showHome(); });
+document.querySelector("#start-button").addEventListener("click", () => showLevel(1));
+themeToggle.addEventListener("click", () => {
+  const light = document.documentElement.dataset.theme !== "light";
+  document.documentElement.dataset.theme = light ? "light" : "dark";
+  localStorage.setItem("dez-camadas-theme", light ? "light" : "dark");
+});
+document.documentElement.dataset.theme = localStorage.getItem("dez-camadas-theme") || "dark";
+
+renderNav();
