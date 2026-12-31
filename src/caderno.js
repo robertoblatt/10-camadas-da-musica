@@ -8,16 +8,15 @@ const LAYERS=[
 ["PAPÉIS","As funções desempenhadas pelos elementos musicais: instrumentos, frequências, melodia, acordes, baixo e voz podem conduzir, acompanhar, responder, sustentar, contrastar ou dialogar. Como numa embarcação, há diferentes funções e personagens em relação."],
 ["ENERGIA","A força que impulsiona a música. Pode ser intensa ou contida, eufórica ou tranquila, luminosa ou sombria. Não se resume ao volume: uma música delicada também pode carregar grande energia."],
 ["ARCO NARRATIVO","A trajetória que se constrói ao longo da música, com personagens sonoros, transformações, tensões, contrastes e resoluções. A escuta pode organizar esses acontecimentos como uma história, sem que exista uma narrativa única ou obrigatória."],
-["DEVANEIO","Aquilo que a música desperta em nossa imaginação: imagens, lembranças, desejos e até rejeições. É o nosso projetor auditivo: muitas vezes projetamos na música o que queremos ouvir, recordar ou imaginar."]
+["DEVANEIO","Aquilo que a música desperta em nossa imaginação: imagens, lembranças, desejos, expectativas e até rejeições. É o nosso projetor auditivo: projetamos na música o que queremos ouvir, recordar ou imaginar. Mas o devaneio também pode revelar algo sobre nós: quem pensamos ser, quem gostaríamos de ser e como desejamos reagir às emoções que a música desperta. Podemos nos imaginar mais amorosos, generosos, compassivos ou capazes de atitudes nobres diante de determinadas situações. Assim, a música pode nos aproximar não apenas de lembranças e desejos, mas também de uma imagem de nós mesmos e da pessoa que aspiramos nos tornar."]
 ];
 const TRAD=["Ritmo","Melodia","Harmonia","Timbre","Textura","Dinâmica","Forma","Articulação e expressão"];
 const KEY="dez-camadas-da-musica-v1", CKEY="dez-camadas-caderno-v1";
 const read=()=>{try{return JSON.parse(localStorage.getItem(CKEY)||"{}")}catch{return{}}};
 const data=read();const save=()=>localStorage.setItem(CKEY,JSON.stringify(data));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const nav=document.querySelector("#layer-nav"),cards=document.querySelector("#layer-cards");
-LAYERS.forEach(([name,desc],i)=>{const a=document.createElement("a");a.className="nav-layer";a.href="#layer-"+(i+1);a.innerHTML=String(i+1).padStart(2,"0")+" · "+esc(name)+ "<small>"+(i===9?"Sonhando com a música":"")+"</small>";nav.append(a);
-const article=document.createElement("article");article.className="layer-card";article.id="layer-"+(i+1);article.innerHTML='<span class="layer-number">'+String(i+1).padStart(2,"0")+'</span><div><h3>'+esc(name)+'</h3><p>'+esc(desc)+'</p></div>';cards.append(article)});
+const cards=document.querySelector("#layer-cards");
+LAYERS.forEach(([name,desc],i)=>{const article=document.createElement("article");article.className="layer-card";article.id="layer-"+(i+1);article.innerHTML='<span class="layer-number">'+String(i+1).padStart(2,"0")+'</span><div><h3>'+esc(name)+'</h3><p>'+esc(desc)+'</p></div>';cards.append(article)});
 const pool=document.querySelector("#layer-pool"),groups=document.querySelector("#groups"),count=document.querySelector("#group-count");
 let assignments=data.assignments||Object.fromEntries(LAYERS.map((_,i)=>[i,"pool"])),names=data.groupNames||{};
 function makeChip(i){const b=document.createElement("button");b.type="button";b.className="layer-chip";b.draggable=true;b.dataset.layer=i;b.textContent=LAYERS[i][0];b.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",String(i));b.classList.add("dragging")});b.addEventListener("dragend",()=>b.classList.remove("dragging"));return b}
