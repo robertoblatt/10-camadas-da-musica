@@ -59,11 +59,14 @@ function exampleMarkup(level, example, index, alt = false) {
   const answer = store[id]?.answer || "";
   const comparison = store[id]?.comparison || "";
   const identified = !example.anonymous || store[id]?.revealed;
+  const listenedSeconds = Number(store[id]?.listenedSeconds || 0);
+  const listeningGate = Boolean(example.anonymous && example.audioPath);
+  const identityReady = answer.trim().length > 0 && (!listeningGate || listenedSeconds >= 60);
   const heading = example.anonymous && !identified
     ? "Exemplo musical — identificação reservada"
     : [example.composer, example.title].filter(Boolean).join(" — ");
   const player = example.audioPath
-    ? `<div class="audio-shell"><div class="player-caption">${example.anonymous ? "Escuta sem identificação" : "Arquivo de áudio"}</div><audio controls preload="none" src="./${escapeHTML(example.audioPath)}"></audio><div class="audio-missing" hidden>O arquivo de áudio ainda não foi publicado neste repositório.</div></div>`
+    ? `<div class="audio-shell"><div class="player-caption">${example.anonymous ? "Escuta sem identificação" : "Arquivo de áudio"}</div><audio controls preload="none" data-audio-id="${id}" src="./${escapeHTML(example.audioPath)}"></audio>${listeningGate ? `<p class="listening-progress" data-listening-progress="${id}">${Math.min(60, Math.floor(listenedSeconds))} de 60 segundos de escuta concluídos.</p>` : ""}<div class="audio-missing" hidden>O arquivo de áudio ainda não foi publicado neste repositório.</div></div>`
     : example.youtubeId
       ? `<div class="video-wrap"><iframe class="player-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(example.youtubeId)}?rel=0${example.youtubeStart ? `&start=${Number(example.youtubeStart)}` : ""}" title="Vídeo musical" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="video-fallback" href="https://www.youtube.com/watch?v=${encodeURIComponent(example.youtubeId)}" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a></div>`
       : `<div class="player-placeholder">Link individual do vídeo ainda pendente de conferência. O endereço não será inventado.</div>`;
@@ -76,7 +79,7 @@ function exampleMarkup(level, example, index, alt = false) {
     ? `<div class="observations"><h4>O que Nahre Sol observa</h4><p class="observation-note">Síntese didática das observações da pesquisadora, não uma transcrição literal.</p><p>${escapeHTML(example.observations)}</p><div class="compare-box"><strong>Compare com sua primeira impressão</strong><textarea data-comparison="${id}" rows="3" placeholder="O que coincide? O que você percebeu de outra maneira?">${escapeHTML(comparison)}</textarea><button class="record-button save-comparison" data-id="${id}" type="button">Salvar comparação</button></div></div>`
     : "";
   const revealIdentity = example.anonymous
-    ? `<button class="record-button reveal-identity" data-id="${id}" ${unlocked ? "" : "disabled"} type="button">${identified ? "Ocultar identificação" : "Revelar identificação da obra"}</button>`
+    ? `<button class="record-button reveal-identity" data-id="${id}" ${identityReady ? "" : "disabled"} type="button">${identified ? "Ocultar identificação" : "Revelar identificação da obra"}</button>${listeningGate && !identityReady ? `<p class="identity-lock-note" data-identity-lock="${id}">${answer.trim() ? "A identificação será liberada depois de completar 60 segundos de escuta." : "Escute pelo menos 60 segundos e salve sua impressão para revelar a identificação."}</p>` : ""}`
     : "";
   return `
     <article class="example-card" id="${id}">
@@ -232,6 +235,28 @@ function bindLevelEvents(level) {
   }));
 
   levelContent.querySelectorAll("audio").forEach(audio => {
+    const audioId = audio.dataset.audioId;
+    let previousTime = audio.currentTime || 0;
+    if (audioId) audio.addEventListener("timeupdate", () => {
+      const currentTime = audio.currentTime || 0;
+      const delta = currentTime - previousTime;
+      previousTime = currentTime;
+      if (!audio.paused && !audio.seeking && delta > 0 && delta <= 1.25) {
+        store[audioId] ||= {};
+        store[audioId].listenedSeconds = Math.min(60, Number(store[audioId].listenedSeconds || 0) + delta);
+        saveStore();
+        const listened = Number(store[audioId].listenedSeconds || 0);
+        const progress = levelContent.querySelector(`[data-listening-progress="${audioId}"]`);
+        if (progress) progress.textContent = `${Math.min(60, Math.floor(listened))} de 60 segundos de escuta concluídos.`;
+        const answerSaved = Boolean(store[audioId]?.answer?.trim());
+        const ready = answerSaved && listened >= 60;
+        const identityButton = levelContent.querySelector(`.reveal-identity[data-id="${audioId}"]`);
+        if (identityButton) identityButton.disabled = !ready;
+        const lockNote = levelContent.querySelector(`[data-identity-lock="${audioId}"]`);
+        if (lockNote && ready) lockNote.remove();
+      }
+    });
+    audio.addEventListener("seeking", () => { previousTime = audio.currentTime || 0; });
     audio.addEventListener("error", () => {
       const shell = audio.closest(".audio-shell");
       const message = shell?.querySelector(".audio-missing");
