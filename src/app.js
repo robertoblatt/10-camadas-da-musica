@@ -37,9 +37,9 @@ function levelIcon(number) {
 
 function renderNav() {
   nav.innerHTML = levels.map(level => `
-    <button class="level-link ${level.number === currentLevel ? "active" : ""}" data-level="${level.number}" type="button">
+    <button class="level-link ${level.number === currentLevel ? "active" : ""}" data-level="${level.number}" type="button" aria-label="Nível ${level.number}: ${escapeHTML(level.title)}" title="${escapeHTML(level.title)}">
       <span class="level-symbol" aria-hidden="true">${levelIcon(level.number)}</span>
-      <span class="level-num">${String(level.number).padStart(2,"0")}</span>
+      <span class="level-num" aria-hidden="true">${String(level.number).padStart(2,"0")}</span>
       <span class="level-name">${escapeHTML(level.title)}</span>
     </button>`).join("");
   nav.querySelectorAll("[data-level]").forEach(button => {
