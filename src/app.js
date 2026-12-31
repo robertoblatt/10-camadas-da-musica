@@ -58,7 +58,7 @@ function exampleMarkup(level, example, index, alt = false) {
     ? `<div class="observations"><h4>Observações de Nahre Sol</h4><p>${escapeHTML(example.observations)}</p><div class="compare-box"><strong>Compare com sua primeira impressão</strong><textarea data-comparison="${id}" rows="3" placeholder="O que coincide? O que você percebeu de outra maneira?">${escapeHTML(comparison)}</textarea><button class="record-button save-comparison" data-id="${id}" type="button">Salvar comparação</button></div></div>`
     : "";
   const revealIdentity = example.anonymous
-    ? `<button class="record-button reveal-identity" data-id="${id}" type="button">${identified ? "Ocultar identificação" : "Revelar identificação da obra"}</button>`
+    ? `<button class="record-button reveal-identity" data-id="${id}" ${unlocked ? "" : "disabled"} type="button">${identified ? "Ocultar identificação" : "Revelar identificação da obra"}</button>`
     : "";
   return `
     <article class="example-card" id="${id}">
@@ -141,9 +141,21 @@ function bindLevelEvents(level) {
     saveStore();
     const status = document.getElementById(`status-${id}`);
     if (status) status.textContent = "Impressão salva neste navegador.";
+    const unlocked = Boolean(field.value.trim());
     const reveal = levelContent.querySelector(`.reveal-observations[data-id="${id}"]`);
-    if (reveal) reveal.disabled = !field.value.trim();
+    const identity = levelContent.querySelector(`.reveal-identity[data-id="${id}"]`);
+    if (reveal) reveal.disabled = !unlocked;
+    if (identity) identity.disabled = !unlocked;
   }));
+
+  levelContent.querySelectorAll("audio").forEach(audio => {
+    audio.addEventListener("error", () => {
+      const shell = audio.closest(".audio-shell");
+      const message = shell?.querySelector(".audio-missing");
+      if (message) message.hidden = false;
+      audio.hidden = true;
+    });
+  });
 
   levelContent.querySelectorAll(".reveal-observations").forEach(button => button.addEventListener("click", () => {
     const id = button.dataset.id;
