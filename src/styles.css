@@ -1104,7 +1104,7 @@ html[data-theme="light"] .revelation-reflection .record-button:hover {
   max-width: 72ch;
   margin: 0;
   color: var(--text-main);
-  font: 400 clamp(1.12rem, 1.8vw, 1.28rem)/1.85 "Source Serif 4", Georgia, serif;
+  font: 400 clamp(1.12rem, 1.8vw, 1.28rem)/1.85 "Literata", Georgia, serif;
 }
 .project-short-copy strong { color: var(--accent-teal); font-weight: 600; }
 .project-reference {
@@ -1165,7 +1165,7 @@ html[data-theme="light"] .revelation-reflection .record-button:hover {
   margin: 0 auto;
   padding: 0 clamp(23px, 4vw, 48px) clamp(28px, 4vw, 46px);
   color: var(--text-main);
-  font-family: "Source Serif 4", Georgia, serif;
+  font-family: "Literata", Georgia, serif;
 }
 .project-long-copy p {
   margin: 0 0 1.35em;
@@ -1209,4 +1209,24 @@ html[data-theme="light"] .revelation-reflection .record-button:hover {
   .main-area > .topbar .topbar-title {
     font-size: clamp(1rem, 3.7vw, 1.18rem);
   }
+}
+
+
+/* Literata: tipografia editorial unificada para os textos de apresentação */
+.project-short-copy p,
+.project-long-copy p {
+  font-family: "Literata", Georgia, serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  letter-spacing: .002em;
+}
+.project-long-copy p {
+  font-size: clamp(1.1rem, 1.58vw, 1.23rem);
+  line-height: 1.82;
+}
+@media (max-width: 800px) {
+  .project-long-copy p { font-size: 1.08rem; line-height: 1.76; }
+}
+@media (max-width: 420px) {
+  .project-long-copy p { font-size: 1.02rem; line-height: 1.72; }
 }
