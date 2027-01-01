@@ -1230,3 +1230,9 @@ html[data-theme="light"] .revelation-reflection .record-button:hover {
 @media (max-width: 420px) {
   .project-long-copy p { font-size: 1.02rem; line-height: 1.72; }
 }
+
+
+/* Separa visualmente o parágrafo dedicado à décima camada */
+.project-short-copy .project-layer-ten {
+  margin-top: 1.35em;
+}
