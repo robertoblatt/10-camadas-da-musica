@@ -1002,3 +1002,48 @@ html[data-theme="light"] .revelation-reflection .record-button:hover {
   }
   .main-area { padding-left: 16px; padding-right: 16px; }
 }
+
+
+/* Correção definitiva da navegação em telas pequenas:
+   ícone e número em grade; o nome completo permanece no aria-label do botão. */
+@media screen and (max-width: 700px) {
+  .sidebar .level-nav {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+  .sidebar .level-link {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 66px !important;
+    height: 66px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    padding: 6px 2px !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+  }
+  .sidebar .level-name {
+    display: none !important;
+  }
+  .sidebar .level-symbol {
+    width: 29px !important;
+    height: 29px !important;
+    flex: 0 0 29px !important;
+  }
+  .sidebar .level-num {
+    display: block !important;
+    font-size: .7rem !important;
+    line-height: 1 !important;
+  }
+}
+@media screen and (max-width: 380px) {
+  .sidebar .level-nav { gap: 4px !important; }
+  .sidebar .level-link { height: 60px !important; min-height: 60px !important; }
+}
