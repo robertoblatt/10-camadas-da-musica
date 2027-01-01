@@ -1236,3 +1236,21 @@ html[data-theme="light"] .revelation-reflection .record-button:hover {
 .project-short-copy .project-layer-ten {
   margin-top: 1.35em;
 }
+
+
+/* Card da versão curta — contraste próprio no tema claro */
+html[data-theme="light"] .project-explanation {
+  background: #fffefa;
+  border-color: rgba(65, 83, 75, .2);
+  box-shadow: 0 10px 30px rgba(54, 49, 39, .07);
+}
+html[data-theme="light"] .project-explanation .project-section-heading h2,
+html[data-theme="light"] .project-explanation .project-short-copy p {
+  color: #303633;
+}
+html[data-theme="light"] .project-explanation .project-version-label {
+  color: #39796f;
+}
+html[data-theme="light"] .project-explanation .project-short-copy strong {
+  color: #28766c;
+}
